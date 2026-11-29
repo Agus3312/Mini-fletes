@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo chatbot</title>
+<style>
+:root{--p:#7048e8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f0f7;color:#222;display:grid;place-items:center;min-height:100vh;padding:16px}
+.chat{width:100%;max-width:420px;height:min(640px,90vh);background:#fff;border-radius:16px;box-shadow:0 10px 30px #0002;display:flex;flex-direction:column;overflow:hidden}
+.top{background:var(--p);color:#fff;padding:14px 16px}.top b{display:block}.top small{opacity:.8}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:80%;padding:9px 13px;border-radius:14px;white-space:pre-line}
+.bot{background:#efecfb;align-self:flex-start;border-bottom-left-radius:4px}.yo{background:var(--p);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px}.ops button{border:1px solid var(--p);background:#fff;color:var(--p);border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+form{display:flex;border-top:1px solid #eee}form input{flex:1;border:0;padding:14px;font:inherit;outline:none}form button{border:0;background:var(--p);color:#fff;padding:0 18px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="chat">
+<div class="top"><b>Peluquería Luna 💇</b><small>Asistente virtual · responde al instante</small></div>
+<div class="msgs" id="msgs"></div>
+<div class="ops" id="ops"></div>
+<form id="f"><input id="q" placeholder="Escribí tu consulta..." autocomplete="off"><button>Enviar</button></form>
+</div>
+<script>
+// EDITAR: adaptá estas respuestas a cada negocio. Cada regla: palabras clave -> respuesta.
+const R=[
+{k:["precio","cuanto","cuesta","valor","sale"],r:"Precios:\n• Corte: $8.000\n• Corte + barba: $11.000\n• Color: desde $20.000\n• Brushing: $7.000"},
+{k:["horario","abren","abierto","hora","cierran"],r:"Abrimos de martes a sábado de 10 a 20 h."},
+{k:["donde","direccion","ubicacion","queda"],r:"Estamos en Av. Siempreviva 742. ¡Te esperamos!"},
+{k:["turno","reserv","agenda","cita"],r:"¡Dale! Decime tu nombre, el servicio y qué día te queda mejor, y te confirmo el horario.",f:"turno"},
+{k:["pago","tarjeta","efectivo","transferencia","mercado"],r:"Aceptamos efectivo, transferencia, Mercado Pago y tarjetas."},
+{k:["hola","buenas","buen dia","buenas tardes"],r:"¡Hola! ¿En qué te ayudo? Puedo pasarte precios, horarios o darte un turno."},
+{k:["gracias","genial","perfecto"],r:"¡De nada! Cualquier cosa escribime 😊"}
+];
+const OPS=["Precios","Horarios","Pedir turno","Dirección","Medios de pago"];
+const M=document.getElementById("msgs");let modo=null;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function add(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;M.appendChild(d);M.scrollTop=M.scrollHeight}
+function responder(t){
+ if(modo==="turno"){modo=null;return "¡Anotado! ✅ Un humano del equipo te confirma el horario en breve por WhatsApp."}
+ const q=norm(t);const r=R.find(x=>x.k.some(k=>q.includes(k)));
+ if(r){if(r.f)modo=r.f;return r.r}
+ return "No estoy seguro de eso 🤔 Te derivo con una persona del equipo. Mientras, puedo ayudarte con precios, horarios o turnos."}
+function enviar(t){if(!t.trim())return;add(t,"yo");setTimeout(()=>add(responder(t),"bot"),400)}
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const i=document.getElementById("q");enviar(i.value);i.value=""};
+OPS.forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=()=>enviar(o);document.getElementById("ops").appendChild(b)});
+add("¡Hola! Soy el asistente de Peluquería Luna. ¿En qué te ayudo?","bot");
+</script>
+</body>
+</html>
