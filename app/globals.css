@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "VideoText";
+  src: url("/fonts/DejaVuSans-Bold.ttf") format("truetype");
+  font-display: swap;
+}
+
+body {
+  background: #0a0a0a;
+  color: #ededed;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-black transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply rounded-lg border border-neutral-700 px-3 py-2 text-sm transition hover:border-yellow-400 hover:text-yellow-300 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .input {
+    @apply rounded-lg border border-neutral-700 bg-neutral-950 px-2.5 py-2 text-sm outline-none focus:border-yellow-400 disabled:opacity-40;
+  }
+  .video-text {
+    @apply pointer-events-none absolute left-1/2 w-[90%] -translate-x-1/2 text-center leading-tight text-white;
+    font-family: "VideoText", sans-serif;
+    -webkit-text-stroke: 0.09em black;
+    paint-order: stroke fill;
+    white-space: pre-wrap;
+  }
+}
