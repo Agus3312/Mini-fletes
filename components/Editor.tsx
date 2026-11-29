@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { decodeAudio16k, detectSilences } from "@/lib/audio";
+import { decodeAudio16k, detectSilences, loudestWindows } from "@/lib/audio";
 import {
   FILTERS, cutRange, fmt, keepOnly, newProject, nextSegment, outputDuration,
   segmentAt, setSpeed, splitAt, splitCaptions, uid,
@@ -9,12 +9,13 @@ import {
 import type { AiOp, AiResponse, Aspect, Caption, FilterPreset, Project, TextPosition } from "@/lib/types";
 
 type Msg = { role: "user" | "ai"; text: string };
-type Tab = "ia" | "texto" | "subs" | "estilo";
+type Tab = "ia" | "clips" | "texto" | "subs" | "estilo";
 
 const SUGGESTIONS = [
   "Quitá los silencios",
   "Agregá subtítulos",
   "Hacé un resumen de 30 segundos con lo más importante",
+  "Hacé 3 clips de los mejores momentos",
   "Formato vertical para Reels",
   "Poné un título llamativo al inicio",
   "Filtro cinematográfico",
@@ -40,6 +41,7 @@ export default function Editor() {
   const [lang, setLang] = useState<string>("spanish");
   const [exporting, setExporting] = useState<{ p: number; stage: string } | null>(null);
   const [output, setOutput] = useState<string | null>(null);
+  const [clipOutputs, setClipOutputs] = useState<{ title: string; url: string }[]>([]);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const projectRef = useRef<Project | null>(null);
@@ -221,6 +223,10 @@ export default function Editor() {
             if (caps) p = { ...p, captions: caps, captionsEnabled: true };
           }
           break;
+        case "clips":
+          if (op.ranges?.length)
+            p = { ...p, clips: op.ranges.map((r, i) => ({ id: uid(), start: Math.max(0, r.start), end: Math.min(p!.duration, r.end), title: r.title || `Clip ${i + 1}` })) };
+          break;
         case "reset": p = newProject(p.duration); break;
       }
     }
@@ -258,6 +264,7 @@ export default function Editor() {
       if (!res.ok || data.error) throw new Error(data.error ?? "Error de IA");
       setMsgs((m) => [...m, { role: "ai", text: data.reply }]);
       await applyOps(data.ops);
+      if (data.ops.some((o) => o.type === "clips")) setTab("clips");
     } catch (e) {
       setBusy(null);
       setMsgs((m) => [...m, { role: "ai", text: "⚠️ " + (e as Error).message }]);
@@ -280,6 +287,41 @@ export default function Editor() {
       setOutput(URL.createObjectURL(blob));
     } catch (e) {
       setMsgs((m) => [...m, { role: "ai", text: "⚠️ Error al exportar: " + (e as Error).message }]);
+    } finally {
+      setExporting(null);
+    }
+  }
+
+  async function autoClips(n = 3) {
+    const p = projectRef.current;
+    const pcm = await getPcm();
+    if (!p) return;
+    if (!pcm) {
+      setMsgs((m) => [...m, { role: "ai", text: "El video no tiene audio: marcá los clips a mano." }]);
+      return;
+    }
+    const len = p.duration > 180 ? 30 : p.duration > 60 ? 20 : 10;
+    commit({ ...p, clips: loudestWindows(pcm, n, len).map((r, i) => ({ id: uid(), ...r, title: `Clip ${i + 1}` })) });
+  }
+
+  async function exportClips() {
+    const p = projectRef.current;
+    if (!file || !p?.clips.length) return;
+    setClipOutputs([]);
+    try {
+      const pcm = await getPcm();
+      const { exportVideo } = await import("@/lib/exporter");
+      for (const [i, c] of p.clips.entries()) {
+        const segs = keepOnly(p.segments, [c]);
+        if (!segs.length) continue;
+        const blob = await exportVideo(file, { ...p, segments: segs }, dims.w, dims.h, pcm !== null, (pr, stage) =>
+          setExporting({ p: pr, stage: `Clip ${i + 1}/${p.clips.length}: ${stage}` }),
+        );
+        const url = URL.createObjectURL(blob);
+        setClipOutputs((o) => [...o, { title: c.title, url }]);
+      }
+    } catch (e) {
+      setMsgs((m) => [...m, { role: "ai", text: "⚠️ Error al exportar clips: " + (e as Error).message }]);
     } finally {
       setExporting(null);
     }
@@ -400,6 +442,13 @@ export default function Editor() {
                   <div key={o.id} title={o.text} className="absolute inset-y-0 rounded bg-sky-500/80" style={{ left: pct(o.start), width: pct(o.end - o.start) }} />
                 ))}
               </div>
+              {project.clips.length > 0 && (
+                <div className="relative mt-1 h-3">
+                  {project.clips.map((c) => (
+                    <div key={c.id} title={c.title} className="absolute inset-y-0 rounded bg-emerald-500/80" style={{ left: pct(c.start), width: pct(c.end - c.start) }} />
+                  ))}
+                </div>
+              )}
               {project.captionsEnabled && (
                 <div className="relative mt-1 h-2">
                   {project.captions.map((c, i) => (
@@ -410,7 +459,7 @@ export default function Editor() {
               <div className="pointer-events-none absolute inset-y-1 w-0.5 bg-red-500" style={{ left: `calc(12px + (100% - 24px) * ${time / dur})` }} />
               <div className="mt-2 flex justify-between text-[10px] text-neutral-500">
                 <span>0:00</span>
-                <span>Amarillo = se conserva · rayado = cortado · azul = textos · Click para mover · S dividir · Supr borrar · Ctrl+Z deshacer</span>
+                <span>Amarillo = se conserva · rayado = cortado · azul = textos · verde = clips · Click para mover · S dividir · Supr borrar · Ctrl+Z deshacer</span>
                 <span>{fmt(dur)}</span>
               </div>
             </div>
@@ -429,8 +478,8 @@ export default function Editor() {
 
         {/* Panel lateral */}
         <aside className="flex min-h-[480px] flex-col overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900 lg:max-h-[calc(100vh-90px)]">
-          <nav className="grid grid-cols-4 border-b border-neutral-800 text-sm">
-            {([["ia", "✨ IA"], ["texto", "Texto"], ["subs", "Subtítulos"], ["estilo", "Estilo"]] as [Tab, string][]).map(([k, l]) => (
+          <nav className="grid grid-cols-5 border-b border-neutral-800 text-sm">
+            {([["ia", "✨ IA"], ["clips", "Clips"], ["texto", "Texto"], ["subs", "Subtítulos"], ["estilo", "Estilo"]] as [Tab, string][]).map(([k, l]) => (
               <button key={k} onClick={() => setTab(k)} className={`py-2.5 ${tab === k ? "bg-yellow-400 font-bold text-black" : "hover:bg-neutral-800"}`}>{l}</button>
             ))}
           </nav>
@@ -441,7 +490,7 @@ export default function Editor() {
             <div className="flex min-h-0 flex-1 flex-col">
               <div className="flex-1 space-y-2 overflow-y-auto p-3">
                 {msgs.map((m, i) => (
-                  <div key={i} className={`max-w-[90%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm ${m.role === "user" ? "ml-auto bg-yellow-400 text-black" : "bg-neutral-800"}`}>{m.text}</div>
+                  <div key={i} className={`max-w-[90%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm ${m.role === "user" ? "ml-auto bg-yellow-400 text-black" : "bg-neutral-800"} break-words`}><Linkify text={m.text} /></div>
                 ))}
                 <div ref={chatEnd} />
               </div>
@@ -454,6 +503,60 @@ export default function Editor() {
                 <input className="input flex-1" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ej: cortá del segundo 5 al 12" />
                 <button className="btn-primary" disabled={!!busy || !input.trim()}>Enviar</button>
               </form>
+            </div>
+          )}
+
+          {tab === "clips" && project && (
+            <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 text-sm">
+              <p className="text-neutral-400">
+                Pedile a la IA «hacé 3 clips de los mejores momentos» o generá clips automáticos según la actividad del audio.
+              </p>
+              <div className="flex gap-2">
+                <button className="btn-ghost flex-1" disabled={!!busy} onClick={() => autoClips(3)}>⚡ Clips automáticos</button>
+                <button
+                  className="btn-ghost"
+                  onClick={() => {
+                    const t = videoRef.current?.currentTime ?? 0;
+                    commit({ ...project, clips: [...project.clips, { id: uid(), start: t, end: Math.min(project.duration, t + 15), title: `Clip ${project.clips.length + 1}` }] });
+                  }}
+                >
+                  + En cursor
+                </button>
+              </div>
+              <div className="flex-1 space-y-2 overflow-y-auto">
+                {project.clips.map((c) => {
+                  const upd = (patch: Partial<typeof c>) => commit({ ...project, clips: project.clips.map((x) => (x.id === c.id ? { ...x, ...patch } : x)) });
+                  return (
+                    <div key={c.id} className="space-y-1 rounded border border-emerald-700/60 p-2">
+                      <input className="input w-full" value={c.title} onChange={(e) => upd({ title: e.target.value })} />
+                      <div className="flex items-center gap-1 text-xs">
+                        <input className="input w-16 py-1" type="number" step={0.5} value={+c.start.toFixed(1)} onChange={(e) => upd({ start: +e.target.value })} />
+                        →
+                        <input className="input w-16 py-1" type="number" step={0.5} value={+c.end.toFixed(1)} onChange={(e) => upd({ end: +e.target.value })} />
+                        <span className="text-neutral-500">{(c.end - c.start).toFixed(1)} s</span>
+                        <button
+                          className="ml-auto text-emerald-400"
+                          onClick={() => {
+                            if (!videoRef.current) return;
+                            videoRef.current.currentTime = c.start;
+                            void videoRef.current.play();
+                          }}
+                        >
+                          ▶ Ver
+                        </button>
+                        <button className="text-red-400" onClick={() => commit({ ...project, clips: project.clips.filter((x) => x.id !== c.id) })}>Borrar</button>
+                      </div>
+                    </div>
+                  );
+                })}
+                {!project.clips.length && <p className="text-neutral-500">Todavía no hay clips.</p>}
+              </div>
+              <button className="btn-primary" disabled={!project.clips.length || !!exporting} onClick={exportClips}>
+                Exportar {project.clips.length || ""} clips
+              </button>
+              {clipOutputs.map((o) => (
+                <a key={o.url} className="btn-ghost text-center" href={o.url} download={`${o.title}.mp4`}>⬇ {o.title}.mp4</a>
+              ))}
             </div>
           )}
 
@@ -600,5 +703,22 @@ function UploadScreen({ onFile }: { onFile: (f: File) => void }) {
         <input type="file" accept="video/*" hidden onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
       </label>
     </main>
+  );
+}
+
+function Linkify({ text }: { text: string }) {
+  const parts = text.split(/(https?:\/\/\S+)/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        /^https?:\/\//.test(part) ? (
+          <a key={i} href={part} target="_blank" rel="noreferrer" className="break-all font-bold text-yellow-300 underline">
+            {part.includes("credit-card") ? "Cargar tarjeta en Vercel" : part}
+          </a>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
   );
 }

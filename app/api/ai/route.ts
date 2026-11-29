@@ -5,14 +5,14 @@ export const maxDuration = 60;
 
 const MODEL = process.env.AI_MODEL ?? "anthropic/claude-sonnet-5.5";
 
-const range = z.object({ start: z.number(), end: z.number() });
+const range = z.object({ start: z.number(), end: z.number(), title: z.string().nullable() });
 const schema = z.object({
   reply: z.string().describe("Respuesta breve en español explicando lo que hiciste"),
   ops: z.array(
     z.object({
       type: z.enum([
         "cut", "keep_only", "speed", "add_text", "clear_texts", "filter",
-        "remove_silences", "captions", "transcribe", "aspect", "reset",
+        "remove_silences", "captions", "transcribe", "aspect", "clips", "reset",
       ]),
       start: z.number().nullable(),
       end: z.number().nullable(),
@@ -41,6 +41,7 @@ Operaciones (los campos que no uses van en null):
 - captions {enabled}: muestra u oculta subtítulos (requiere transcripción).
 - transcribe: genera la transcripción automática (si no existe y el pedido la necesita: subtítulos, resumen por contenido, buscar frases).
 - aspect {aspect}: original|9:16 (Reels/TikTok/Shorts)|1:1|16:9.
+- clips {ranges con title}: marca clips SEPARADOS para exportar cada uno como video aparte (ej: "hacé 3 clips de los mejores momentos", "sacá shorts"). No modifica el video principal. Cada clip con sentido completo, por defecto 15-60 s, con un título corto.
 - reset: vuelve al video original.
 Si el usuario pide subtítulos y no hay transcripción, devolvé transcribe y luego captions enabled=true.
 Si el pedido depende del contenido hablado y no hay transcripción, devolvé transcribe y pedile que repita el pedido cuando termine.
@@ -61,10 +62,13 @@ export async function POST(req: Request) {
     return Response.json(output);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
+    const card = /credit card/i.test(msg);
     const auth = /api key|unauthori|401|403|oidc|AI_GATEWAY/i.test(msg);
-    return Response.json(
-      { error: auth ? "IA no configurada: falta AI_GATEWAY_API_KEY (o desplegá en Vercel con AI Gateway)." : msg },
-      { status: auth ? 503 : 500 },
-    );
+    const error = card
+      ? "La IA todavía no está activada: el dueño de la cuenta de Vercel tiene que cargar una tarjeta en https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card (incluye créditos gratis). Mientras tanto podés usar las herramientas manuales y «Clips automáticos» en la pestaña Clips."
+      : auth
+        ? "IA no configurada: falta AI_GATEWAY_API_KEY (o desplegá en Vercel con AI Gateway)."
+        : msg;
+    return Response.json({ error }, { status: card || auth ? 503 : 500 });
   }
 }

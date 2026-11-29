@@ -12,6 +12,8 @@ export type Overlay = {
 
 export type Caption = { start: number; end: number; text: string };
 
+export type Clip = { id: string; start: number; end: number; title: string };
+
 export type FilterPreset = "none" | "bw" | "vivid" | "warm" | "cool" | "cinematic";
 export type Aspect = "original" | "9:16" | "1:1" | "16:9";
 
@@ -21,6 +23,7 @@ export type Project = {
   overlays: Overlay[];
   captions: Caption[];
   captionsEnabled: boolean;
+  clips: Clip[];
   filter: FilterPreset;
   aspect: Aspect;
 };
@@ -38,10 +41,11 @@ export type AiOp = {
     | "captions"
     | "transcribe"
     | "aspect"
+    | "clips"
     | "reset";
   start: number | null;
   end: number | null;
-  ranges: { start: number; end: number }[] | null;
+  ranges: { start: number; end: number; title?: string | null }[] | null;
   factor: number | null;
   text: string | null;
   position: TextPosition | null;

@@ -10,6 +10,7 @@ export function newProject(duration: number): Project {
     overlays: [],
     captions: [],
     captionsEnabled: false,
+    clips: [],
     filter: "none",
     aspect: "original",
   };

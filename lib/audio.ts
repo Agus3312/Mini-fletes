@@ -53,3 +53,36 @@ export function detectSilences(
   }
   return ranges;
 }
+
+/**
+ * Clips automáticos sin IA: elige los N tramos con más actividad sonora (voz, risas, música fuerte),
+ * sin solaparse. Heurística simple basada en energía.
+ */
+export function loudestWindows(pcm: Float32Array, n = 3, len = 20, sampleRate = 16000) {
+  const dur = pcm.length / sampleRate;
+  const L = Math.min(len, dur / n);
+  const step = 0.5;
+  const sec: number[] = [];
+  const win = Math.floor(sampleRate * step);
+  for (let i = 0; i < pcm.length; i += win) {
+    let sum = 0;
+    const end = Math.min(pcm.length, i + win);
+    for (let j = i; j < end; j++) sum += pcm[j] * pcm[j];
+    sec.push(Math.sqrt(sum / Math.max(1, end - i)));
+  }
+  const w = Math.max(1, Math.round(L / step));
+  const scores: { start: number; score: number }[] = [];
+  for (let i = 0; i + w <= sec.length; i++) {
+    let s = 0;
+    for (let j = i; j < i + w; j++) s += sec[j];
+    scores.push({ start: i * step, score: s });
+  }
+  scores.sort((a, b) => b.score - a.score);
+  const picked: { start: number; end: number }[] = [];
+  for (const c of scores) {
+    if (picked.length >= n) break;
+    const e = c.start + L;
+    if (picked.every((p) => e <= p.start || c.start >= p.end)) picked.push({ start: c.start, end: Math.min(dur, e) });
+  }
+  return picked.sort((a, b) => a.start - b.start);
+}
