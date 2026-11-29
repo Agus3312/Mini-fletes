@@ -35,52 +35,52 @@ summary::-webkit-details-marker{display:none}
 <body>
 <div class="wrap">
   <h1>Pruebas de negocios</h1>
-  <p class="sub">11 modelos de negocio con IA. Cada uno con oferta, precio de arranque y un plan de prueba de 7 días. Marcá los pasos a medida que avanzás (se guarda en este navegador).</p>
+  <p class="sub">Basado en el video <a style="color:var(--acc)" href="https://youtu.be/d2KkzQmvcrE">11 negocios con IA</a>. El puntaje /25 es el del autor (velocidad, simplicidad, demanda, competencia y largo plazo). 11 modelos de negocio con IA. Cada uno con oferta, precio de arranque y un plan de prueba de 7 días. Marcá los pasos a medida que avanzás (se guarda en este navegador).</p>
   <div class="bar"><i id="barra"></i></div>
   <div class="prog" id="prog">0 pasos hechos</div>
   <div id="lista"></div>
 </div>
 <script>
 const N=[
-{t:"Editor de vídeo con IA",s:"Edición rápida y masiva para creadores",d:"Baja",
+{t:"Editor de vídeo con IA",p:19,tip:"Mandá por DM una muestra de 10–15 s editada con material del propio creador. Vendé packs de 30/60/90 piezas al mes. El autor paga USD 20–30 por reel.",s:"Edición rápida y masiva para creadores",d:"Baja",
 of:"Pack de 10 reels editados por semana (subtítulos, cortes, música, zoom).",cl:"Creadores de contenido, coaches, inmobiliarias, gimnasios.",pr:"USD 100–250 / mes por 10–12 videos.",to:"CapCut, Descript, Opus Clip, ElevenLabs.",
 st:["Editar 3 videos de muestra con material propio o público","Armar un portfolio simple (Drive o web)","Escribir a 20 creadores con una muestra editada de SU video","Ofrecer 1 semana de prueba a precio reducido a quien responda","Cerrar 1 cliente pago"],m:"1 cliente pago o 3 respuestas interesadas."},
-{t:"Diseñador gráfico con IA",s:"Piezas visuales, anuncios y carruseles",d:"Baja",
+{t:"Diseñador gráfico con IA",p:18,tip:"Especializate en un nicho (ej. marcas de ropa con modelos IA). Hay carruseles que se pagan a USD 5 por slide. Sin nicho, la competencia te come.",s:"Piezas visuales, anuncios y carruseles",d:"Baja",
 of:"12 posts + 4 carruseles al mes con la identidad del negocio.",cl:"Comercios locales, marcas chicas, profesionales.",pr:"USD 80–200 / mes.",to:"Canva, Ideogram, Nano Banana, Flux.",
 st:["Elegir un nicho (ej. gastronomía)","Rediseñar 3 posts reales de negocios del nicho (antes/después)","Mandar el antes/después por Instagram a 20 negocios","Cobrar un primer pack chico (ej. 8 posts)","Pedir testimonio"],m:"2 packs vendidos."},
-{t:"Chatbots para negocios",s:"Atención al cliente 24/7",d:"Media",demo:"demos/chatbot/",
+{t:"Chatbots para negocios",p:19,tip:"Prueba del cronómetro: mandá WhatsApp a 10 negocios y medí cuánto tardan. El que tarda más de 15 min es tu prospecto. Cobrá setup + mensualidad.",s:"Atención al cliente 24/7",d:"Media",demo:"demos/chatbot/",
 of:"Bot en web/WhatsApp que responde precios, horarios y toma turnos.",cl:"Peluquerías, consultorios, talleres, inmobiliarias.",pr:"USD 150–400 setup + USD 30–80 / mes.",to:"n8n, ManyChat, WhatsApp Business API, Claude API.",
 st:["Probar la demo de este repo y adaptarla a un rubro","Grabar un video de 1 min mostrando el bot","Listar 30 negocios que reciben muchas consultas","Ofrecer el bot gratis 14 días a 3 de ellos","Convertir 1 en abono mensual"],m:"1 abono mensual activo."},
-{t:"Shadow Operator",s:"Gestión estratégica de marcas personales",d:"Alta",
+{t:"Shadow Operator",p:19,tip:"Buscá negocios que ya venden pero tienen el feed abandonado. Ofrecé gestionar el contenido a cambio de un % de las ventas, sin fijo.",s:"Gestión estratégica de marcas personales",d:"Alta",
 of:"Te encargás de todo el contenido y la estrategia detrás de un experto (ideas, guiones, publicación, métricas).",cl:"Coaches, profesionales, expertos con conocimiento pero sin tiempo.",pr:"USD 500–1500 / mes o % de ventas.",to:"Notion, ChatGPT/Claude, Metricool, CapCut.",
 st:["Detectar 10 expertos con buena audiencia y poco contenido","Analizar el perfil de 3 y armar un mini plan de 30 días","Mandarles el plan gratis por DM","Proponer una llamada a los que respondan","Cerrar 1 acuerdo (fijo o % de ventas)"],m:"1 llamada de venta agendada."},
-{t:"Trafficker digital",s:"Campañas en Meta",d:"Media",
+{t:"Trafficker digital",p:20,tip:"Usá la Biblioteca de anuncios: 'tu competencia corre 50 anuncios'. Arrancá a comisión para aprender sin riesgo.",s:"Campañas en Meta",d:"Media",
 of:"Armado y optimización de campañas de Meta Ads con reporte semanal.",cl:"E-commerce, servicios locales, infoproductos.",pr:"USD 200–500 / mes + presupuesto del cliente.",to:"Meta Ads Manager, Biblioteca de anuncios, Pixel.",
 st:["Hacer el curso gratis de Meta Blueprint (básico)","Lanzar una campaña propia con USD 20 para aprender","Revisar 5 cuentas de negocios en la Biblioteca de anuncios y anotar mejoras","Ofrecer auditoría gratis a 10 negocios","Tomar 1 cliente a precio de arranque"],m:"1 cliente con campaña activa."},
-{t:"Creativos de anuncios con IA",s:"Anuncios que se renuevan constantemente",d:"Media",
+{t:"Creativos de anuncios con IA",p:22,tip:"Buscá marcas que corren POCOS anuncios (no tienen sistema de volumen) y mandá 3 creativos de prueba. USD 100–5000/mes. Combinalo con trafficker.",s:"Anuncios que se renuevan constantemente",d:"Media",
 of:"10–20 creativos nuevos por mes (imagen + video UGC con IA) para testear.",cl:"Marcas que ya invierten en anuncios.",pr:"USD 300–800 / mes.",to:"Higgsfield, Canva, ElevenLabs, Arcads.",
 st:["Elegir 3 marcas que anuncian en Meta (Biblioteca de anuncios)","Hacer 3 creativos nuevos para cada una","Mandárselos gratis con propuesta","Ofrecer paquete mensual","Cerrar 1 marca"],m:"1 marca que use tus creativos."},
-{t:"Clipping",s:"Videos largos a fragmentos cortos",d:"Baja",
+{t:"Clipping",p:18,tip:"Hacé 3 clips sin pedir permiso y mandalos. Sumá cuentas extra en TikTok/Shorts como 'seguro' por si le bajan la cuenta principal.",s:"Videos largos a fragmentos cortos",d:"Baja",
 of:"30 clips por mes desde podcasts/YouTube del cliente.",cl:"Podcasters, youtubers, streamers.",pr:"USD 150–400 / mes o pago por vistas.",to:"Opus Clip, CapCut, Submagic.",
 st:["Elegir 5 podcasts/canales sin shorts","Sacar 3 clips de cada uno","Subirlos a una cuenta de prueba y medir vistas","Mostrar los resultados a los creadores","Cerrar 1 cliente"],m:"Un clip con 1.000+ vistas o 1 cliente."},
-{t:"Páginas web para negocios",s:"Sitios profesionales optimizados",d:"Baja",demo:"demos/landing/",
+{t:"Páginas web para negocios",p:20,tip:"Buscá en Google Maps los que no tienen web (o la tienen mala) y llevá la web ya hecha. El dinero real está en lo recurrente: chatbot, reseñas, mantenimiento.",s:"Sitios profesionales optimizados",d:"Baja",demo:"demos/landing/",
 of:"Landing de 1 página con WhatsApp, mapa, reseñas y SEO local, entregada en 48 h.",cl:"Negocios locales sin web o con web vieja.",pr:"USD 150–400 + USD 10–20 / mes de mantenimiento.",to:"Este repo, Vercel/GitHub Pages, Claude Code.",
 st:["Personalizar la demo de este repo para un negocio real de tu zona","Publicarla gratis (Vercel o GitHub Pages)","Buscar 20 negocios en Google Maps sin web","Mandarles su web ya hecha por WhatsApp","Cobrar a quien la quiera quedar"],m:"1 web vendida."},
-{t:"Setter digital con IA",s:"Filtrar mensajes y agendar ventas",d:"Media",
+{t:"Setter digital con IA",p:20,tip:"Vendelo como AYUDA para los setters humanos (filtra curiosos), no como reemplazo, o te borran el mensaje. Comisión del 3–5 % o fijo mensual.",s:"Filtrar mensajes y agendar ventas",d:"Media",
 of:"Respondés DMs, calificás leads y agendás llamadas para el closer. Pagos por cita o comisión.",cl:"Coaches e infoproductores con mucho tráfico.",pr:"USD 10–30 por llamada agendada o 5–10 % de la venta.",to:"ManyChat, Calendly, guiones con IA.",
 st:["Armar un guion de calificación (5 preguntas)","Practicarlo con un amigo","Buscar 10 infoproductores que lancen seguido","Ofrecerte a comisión por 2 semanas","Agendar las primeras 5 llamadas"],m:"5 llamadas agendadas."},
-{t:"SEO en IAs",s:"Aparecer en respuestas de Claude o ChatGPT",d:"Alta",
+{t:"SEO en IAs",p:23,tip:"Mostrale al dueño qué responde ChatGPT cuando preguntás por su rubro en su ciudad: si no aparece, se vende solo. El autor habla de USD 1000–3000/mes.",s:"Aparecer en respuestas de Claude o ChatGPT",d:"Alta",
 of:"Auditoría de cómo aparece un negocio en IAs + plan para mejorar (contenido, reseñas, menciones, datos estructurados).",cl:"Negocios locales y marcas de nicho.",pr:"USD 150–300 auditoría; USD 300+ / mes implementación.",to:"ChatGPT, Claude, Perplexity, Google Business Profile.",
 st:["Preguntar a 3 IAs 'mejor [rubro] en [ciudad]' y anotar quién aparece","Hacer lo mismo para 10 negocios","Armar un PDF de 1 página por negocio: 'aparecés / no aparecés y por qué'","Enviarlo gratis","Vender 1 auditoría completa"],m:"1 auditoría paga."},
-{t:"Productos digitales con IA",s:"Ebooks, plantillas o guías",d:"Baja",
+{t:"Productos digitales con IA",p:25,tip:"Se crea una vez y se vende infinitas veces (ejemplo del video: recetario mexicano sin azúcar). Precio de USD 20–40 con anuncios. El autor lo pone como destino final.",s:"Ebooks, plantillas o guías",d:"Baja",
 of:"Una guía o plantilla que resuelve un problema puntual, vendida online.",cl:"Tu propia audiencia o un nicho concreto.",pr:"USD 5–30 por unidad.",to:"Claude/ChatGPT, Canva, Hotmart/Gumroad/Mercado Pago.",
 st:["Elegir un problema que conozcas bien","Validar: preguntar en 2 grupos/foros si lo pagarían","Armar la guía (10–20 páginas) con IA y revisión propia","Publicarla con un link de pago","Lograr las primeras 3 ventas"],m:"3 ventas."}
 ];
 const K="pdn-v1";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const L=document.getElementById("lista");
 N.forEach((x,i)=>{const d=document.createElement("details");
-d.innerHTML=`<summary><span class="n">${i+1}</span><span class="t">${x.t}<small>${x.s}</small></span><span class="tag">Dificultad ${x.d}</span></summary>
-<div class="body"><h4>Oferta</h4><p>${x.of}</p><h4>A quién</h4><p>${x.cl}</p><h4>Precio de arranque</h4><p>${x.pr}</p><h4>Herramientas</h4><p>${x.to}</p>
+d.innerHTML=`<summary><span class="n">${i+1}</span><span class="t">${x.t}<small>${x.s}</small></span><span class="tag">${x.p}/25</span></summary>
+<div class="body"><h4>Clave del video</h4><p>${x.tip}</p><h4>Oferta</h4><p>${x.of}</p><h4>A quién</h4><p>${x.cl}</p><h4>Precio de arranque</h4><p>${x.pr}</p><h4>Herramientas</h4><p>${x.to}</p>
 <h4>Prueba de 7 días</h4>${x.st.map((p,j)=>`<label><input type="checkbox" data-k="${i}-${j}">${p}</label>`).join("")}
 <h4>Éxito si…</h4><p>${x.m}</p>${x.demo?`<a class="demo" href="${x.demo}">Ver demo →</a>`:""}</div>`;L.appendChild(d)});
 function upd(){let tot=0,ok=0;document.querySelectorAll("details").forEach(d=>{const c=d.querySelectorAll("input"),h=[...c].filter(e=>e.checked).length;tot+=c.length;ok+=h;d.classList.toggle("done",h===c.length)});
