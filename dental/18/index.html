@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telón Estudio Dental · Martínez</title>
+<meta name="description" content="Implantes, alineadores invisibles y estética dental en Martínez. Planificación digital y presupuesto por escrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="../_kit/sections.css">
+<style>
+/* 18 · Telón Estudio Dental — telón tipográfico que se abre + mazo de cartas deslizable */
+:root{--bg:#faf8f4;--fg:#18202b;--muted:#646b73;--line:#e0dcd3;--acc:#1d4f8f;--acc-fg:#fff;--card:#fff;--display:'Unbounded',system-ui,sans-serif;--dw:600;--sans:'Inter',system-ui,sans-serif}
+
+.d{letter-spacing:-.03em;line-height:.95}
+.hd .logo{font-weight:700;letter-spacing:.06em;font-size:20px}
+.hero{height:220vh;position:relative}
+.hero-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.hp{position:absolute;inset:0;overflow:hidden}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.25)}
+.half{position:absolute;left:0;right:0;height:50%;background:var(--bg);display:flex;justify-content:center;overflow:hidden;z-index:2;will-change:transform}
+.half.t{top:0;align-items:flex-end}.half.b{bottom:0;align-items:flex-start}
+.half span{font-family:var(--display);font-weight:700;font-size:21vw;line-height:.74;letter-spacing:-.05em;color:var(--fg);white-space:nowrap}
+.half.t span{transform:translateY(50%)}.half.b span{transform:translateY(-50%)}
+.hmeta{position:absolute;z-index:3;left:0;right:0;top:86px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.hlast{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(40px,8vh,90px);color:#fff;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hlast h1{font-size:clamp(40px,6vw,96px);max-width:14ch;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+@media (max-width:700px){.half span{font-size:22vw}.hmeta{flex-direction:column;gap:4px}}
+/* mazo */
+.decksec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.deck{position:relative;width:min(420px,82vw);aspect-ratio:3/4.2;justify-self:center;touch-action:pan-y}
+.card{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 24px 60px rgba(24,32,43,.18);cursor:grab;user-select:none;will-change:transform;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.card:active{cursor:grabbing}
+.card img{width:100%;height:58%;object-fit:cover;pointer-events:none}
+.card .cb{padding:20px 22px}
+.card h3{font-size:clamp(22px,2vw,28px);margin:8px 0}
+.card p{color:var(--muted);font-size:14px}
+.dctl{display:flex;gap:10px;align-items:center;margin-top:24px}
+.dctl button{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;transition:background .3s}
+.dctl button:hover{background:var(--fg);color:var(--bg)}
+.dctl button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.dcount{font-family:var(--display);font-size:14px;margin-left:8px}
+.dsel{margin-top:30px}
+.dsel h3{font-size:clamp(34px,4vw,64px);margin-bottom:12px}
+.dsel ul{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.dsel li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+@media (max-width:820px){.decksec{grid-template-columns:1fr}.deck{order:-1}}
+
+</style>
+
+</head>
+<body class="">
+
+<header class="hd wrap"><a class="logo" href="#">TELÓN</a><nav><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a><a href="#preguntas">Preguntas</a><a class="btn" data-wa href="#">Turnos</a></nav></header>
+<main>
+<section class="hero" id="hero"><div class="hero-pin">
+  <div class="hp"><img id="hpi" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=2000&q=75" alt="Paciente sonriendo"></div>
+  <div class="hlast wrap"><h1 class="d">Se abre el telón de tu nueva sonrisa.</h1><a class="btn" data-wa href="#">Agendar evaluación →</a></div>
+  <div class="half t" id="ht"><span>SONRISA</span></div><div class="half b" id="hb"><span>SONRISA</span></div>
+  <div class="hmeta wrap"><span>Estudio dental · Martínez</span><span>Implantes / Alineadores / Estética</span></div>
+</div></section>
+<section class="sec wrap"><div class="intro">
+  <div><p class="eyebrow">La clínica</p><p class="big" data-split style="margin-top:16px">Un estudio de autor en Martínez. Cada tratamiento se diseña, se <em>muestra</em> y se presupuesta antes de empezar.</p></div>
+  <div class="stats" data-reveal="up"><div><strong data-count="12">12</strong><span>años</span></div><div><strong data-count="1800">1800</strong><span>pacientes</span></div><div><strong data-count="4.9">4.9</strong><span>en Google</span></div></div>
+</div></section>
+<section class="sec wrap" id="tratamientos"><div class="decksec">
+  <div><p class="eyebrow">Tratamientos</p><h2 class="d" style="font-size:clamp(40px,5.4vw,90px);margin:12px 0 18px" data-split>Deslizá las cartas.</h2><p style="color:var(--muted);max-width:40ch">Arrastrá la carta de arriba (o usá las flechas) para conocer cada tratamiento.</p>
+    <div class="dctl"><button id="dprev" aria-label="Anterior">←</button><button id="dnext" aria-label="Siguiente">→</button><span class="dcount" id="dcount">01 / 04</span></div>
+    <div class="dsel" id="dsel"></div></div>
+  <div class="deck" id="deck"><article class="card" data-i="0"><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=900&q=75" alt="Implantes dentales" draggable="false" loading="lazy"><div class="cb"><span class="eyebrow">01 / 04</span><h3 class="d">Implantes dentales</h3><p>Reemplazamos piezas perdidas con implantes planificados sobre tomografía 3D, con cirugía guiada y, cuando el caso lo permite, carga inmediata.</p></div></article><article class="card" data-i="1"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=75" alt="Alineadores invisibles" draggable="false" loading="lazy"><div class="cb"><span class="eyebrow">02 / 04</span><h3 class="d">Alineadores invisibles</h3><p>Ortodoncia transparente y removible. Antes de empezar ves la simulación de cada etapa y del resultado estimado.</p></div></article><article class="card" data-i="2"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=75" alt="Estética dental" draggable="false" loading="lazy"><div class="cb"><span class="eyebrow">03 / 04</span><h3 class="d">Estética dental</h3><p>Carillas, blanqueamiento y contorneado diseñados en armonía con tu rostro, con prueba previa del diseño.</p></div></article><article class="card" data-i="3"><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=900&q=75" alt="Rehabilitación oral" draggable="false" loading="lazy"><div class="cb"><span class="eyebrow">04 / 04</span><h3 class="d">Rehabilitación oral</h3><p>Planes integrales para recuperar función y estética en etapas claras, con prótesis fijas sobre implantes.</p></div></article></div>
+</div></section>
+<section class="sec wrap" id="proceso"><div class="sec-h"><div><p class="eyebrow">Proceso</p><h2 class="d" data-split>Cuatro pasos, sin sorpresas.</h2></div><p>Desde la primera consulta sabés qué vamos a hacer, cuánto tarda y cuánto cuesta.</p></div>
+<ol class="steps" role="list"><span class="fill"></span><li data-n="1"><b>Evaluación</b><p>Fotos, escaneo intraoral 3D y diagnóstico en una sola visita.</p></li><li data-n="2"><b>Diseño</b><p>Simulación del resultado estimado y plan de etapas.</p></li><li data-n="3"><b>Presupuesto</b><p>Costo total por escrito, con cuotas y opciones.</p></li><li data-n="4"><b>Tratamiento</b><p>Sesiones programadas y controles incluidos.</p></li></ol></section>
+<section class="sec wrap" id="equipo"><div class="sec-h"><div><p class="eyebrow">Equipo</p><h2 class="d" data-split>Quiénes te atienden.</h2></div></div>
+<div class="team"><article class="doc"><figure class="ph" data-reveal="clip"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1000&q=75" alt="Dra. Lorena Aguirre" loading="lazy"></figure><h3>Dra. Lorena Aguirre</h3><p>Implantología · M.N. 00000</p></article>
+<article class="doc"><figure class="ph" data-reveal="clip"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=75" alt="Dr. Gonzalo Peña" loading="lazy"></figure><h3>Dr. Gonzalo Peña</h3><p>Ortodoncia y estética · M.N. 00000</p></article></div></section>
+<section class="sec wrap"><div class="sec-h"><div><p class="eyebrow">Pacientes</p><h2 class="d" data-split>Lo que nos dicen.</h2></div><p>Deslizá para leer más →</p></div><div class="voices" data-reveal="up"><article class="voice"><q>Me mostraron en pantalla cómo iba a quedar antes de empezar. Eso me dio tranquilidad.</q><div class="who"><span class="stars">★★★★★</span><span>Lucía M. · Alineadores</span></div></article><article class="voice"><q>El presupuesto del primer día fue exactamente lo que pagué. Cero sorpresas.</q><div class="who"><span class="stars">★★★★★</span><span>Federico R. · Implante unitario</span></div></article><article class="voice"><q>Llegué con miedo y me atendieron con una paciencia enorme.</q><div class="who"><span class="stars">★★★★★</span><span>Carmen T. · Rehabilitación</span></div></article><article class="voice"><q>Quería algo natural y es exactamente lo que logramos.</q><div class="who"><span class="stars">★★★★★</span><span>Josefina A. · Carillas</span></div></article></div></section>
+<section class="sec wrap" id="preguntas"><div class="faq"><h2 class="d" data-split>Preguntas frecuentes</h2><div><details><summary>¿Duele colocarse un implante?</summary><p>Se realiza con anestesia local. La mayoría de los pacientes lo describe como menos molesto que una extracción, y te damos indicaciones claras para los días posteriores.</p></details><details><summary>¿Cuánto dura un tratamiento con alineadores?</summary><p>Entre 6 y 18 meses según el caso. En la evaluación te mostramos la simulación con el tiempo estimado.</p></details><details><summary>¿Qué es la carga inmediata?</summary><p>*Colocar una corona provisoria el mismo día del implante. Solo es posible cuando el hueso y el caso lo permiten; lo evaluamos con tomografía.</p></details><details><summary>¿Trabajan con obras sociales o prepagas?</summary><p>Atendemos de forma particular y emitimos la documentación para que puedas pedir reintegro según tu cobertura.</p></details><details><summary>¿Se puede financiar?</summary><p>Sí, con cuotas con tarjeta y planes por etapas, detallados en el presupuesto escrito.</p></details></div></div></section>
+<section class="cta wrap" id="turnos"><p class="eyebrow">Turnos</p><h2 class="d" data-split>Que empiece la <em>función</em>.</h2><a class="btn" data-wa href="#">Escribinos por WhatsApp →</a>
+<div class="info"><p><b>Dirección</b>Av. Santa Fe 0000, Martínez</p><p><b>Horarios</b>Lun a vie 9–20 h · Sáb 9–13 h</p><p><b>Teléfono</b>+54 9 11 0000-0000</p></div></section>
+<footer class="ft wrap"><span>Director/a médico/a: Dra. Lorena Aguirre · M.N. 00000</span><span>Resultados variables según cada paciente. Imágenes ilustrativas. Sitio de demostración.</span></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../_kit/kit.js"></script>
+<script>
+Kit.init({ n: 18 });
+
+const T = [["Implantes dentales", ["Cirugía guiada", "Tomografía 3D", "Carga inmediata*"], "Implantes"], ["Alineadores invisibles", ["Simulación digital", "Removibles", "Controles periódicos"], "Alineadores"], ["Estética dental", ["Diseño de sonrisa", "Carillas", "Blanqueamiento"], "Estética"], ["Rehabilitación oral", ["Prótesis sobre implantes", "Plan por etapas"], "Rehabilitación"]];
+if (!Kit.reduce) {
+  gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom bottom", scrub: true } })
+    .to("#ht", { yPercent: -100, ease: "power2.inOut" }, 0).to("#hb", { yPercent: 100, ease: "power2.inOut" }, 0)
+    .to("#hpi", { scale: 1, ease: "none" }, 0).to(".hmeta", { opacity: 0, duration: .2 }, 0).from(".hlast", { opacity: 0, y: 30, duration: .3 }, .55);
+}
+// Mazo de cartas
+const deck = document.getElementById("deck"); let order = [...deck.querySelectorAll(".card")], idx = 0;
+const sel = document.getElementById("dsel"), cnt = document.getElementById("dcount");
+function layout() {
+  order.forEach((c, i) => { c.style.zIndex = 10 - i; c.style.transform = `translateY(${i * 14}px) scale(${1 - i * .05}) rotate(${i ? (i % 2 ? 3 : -3) : 0}deg)`; c.style.opacity = i > 2 ? 0 : 1; });
+  const t = T[+order[0].dataset.i]; cnt.textContent = "0" + (+order[0].dataset.i + 1) + " / 04";
+  sel.innerHTML = `<h3 class="d">${t[0]}</h3><ul>${t[1].map((c) => `<li>${c}</li>`).join("")}</ul><a class="btn" href="https://wa.me/5491100000000?text=${encodeURIComponent("Hola! Quiero consultar por " + t[2].toLowerCase() + ".")}" target="_blank" rel="noopener">Consultar</a>`;
+}
+function next(dir = 1) { const top = order[0]; top.style.transform = `translateX(${dir * 120}%) rotate(${dir * 18}deg)`; top.style.opacity = 0;
+  setTimeout(() => { order.push(order.shift()); layout(); }, 280); }
+function prev() { order.unshift(order.pop()); layout(); }
+document.getElementById("dnext").onclick = () => next(1); document.getElementById("dprev").onclick = prev;
+let sx = 0, dx = 0, drag = false;
+deck.addEventListener("pointerdown", (e) => { drag = true; sx = e.clientX; dx = 0; order[0].style.transition = "none"; deck.setPointerCapture(e.pointerId); });
+deck.addEventListener("pointermove", (e) => { if (!drag) return; dx = e.clientX - sx; order[0].style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; });
+const end = () => { if (!drag) return; drag = false; order[0].style.transition = ""; if (Math.abs(dx) > 90) next(Math.sign(dx)); else layout(); };
+deck.addEventListener("pointerup", end); deck.addEventListener("pointercancel", end);
+layout();
+
+</script>
+
+</body>
+</html>

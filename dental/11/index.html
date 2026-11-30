@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sonría Odontología · Belgrano</title>
+<meta name="description" content="Implantes, alineadores invisibles y estética dental en Belgrano. Planificación digital y presupuesto por escrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="../_kit/sections.css">
+<style>
+/* 11 · Sonría Odontología — palabra calada sobre la foto + servicios en carrusel horizontal */
+:root{--bg:#f4f7f7;--fg:#0c2233;--muted:#5a6b78;--line:#d3dcdf;--acc:#0f9d8f;--acc-fg:#fff;--card:#fff;--display:'Big Shoulders Display',Impact,sans-serif;--dw:800;--sans:'Manrope',system-ui,sans-serif}
+
+.d{text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
+.hd .logo{font-weight:900;letter-spacing:.04em}
+.hero{height:240vh;position:relative}
+.hero-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.ph-full{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=2000&q=75') center 38%/cover}
+.knock{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;will-change:transform}
+.knock text{font-family:var(--display);font-weight:900;letter-spacing:-.01em}
+.h-top{position:absolute;top:92px;left:0;right:0;display:flex;justify-content:space-between;gap:20px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.h-bot{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.h-bot p{max-width:34ch;color:var(--muted)}
+.h-card{position:absolute;left:0;right:0;bottom:7vh;z-index:3;text-align:center;color:#fff;opacity:0}
+.h-card h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(44px,7vw,110px);line-height:.88;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+@media (max-width:700px){.h-top{flex-direction:column;top:84px}.h-bot{bottom:86px}}
+/* carrusel horizontal */
+.hz{background:var(--fg);color:#e9f1f2;overflow:hidden}
+.hz .sec-h{padding-top:clamp(70px,8vw,110px);margin-bottom:0}
+.hz .sec-h p{color:#9fb2bf}
+.hz-track{display:flex;gap:clamp(16px,2.4vw,32px);padding-block:clamp(36px,5vw,64px);width:max-content}
+.hcard{width:min(84vw,980px);flex:none;display:grid;grid-template-columns:1.1fr 1fr;background:#12304a;border-radius:24px;overflow:hidden;min-height:min(64svh,560px)}
+.hcard figure{overflow:hidden}.hcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.hcard:hover img{transform:scale(1.05)}
+.hc-b{padding:clamp(22px,3.4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.hc-n{font-family:var(--display);font-weight:900;font-size:clamp(60px,7vw,110px);line-height:.8;color:var(--acc)}
+.hcard h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(36px,4vw,64px);line-height:.9}
+.hcard p{color:#b9c9d3}
+.hcard ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.hcard li{font-size:13px;border:1px solid #2e5172;border-radius:999px;padding:5px 12px}
+.lnk{color:#7ee0d4;font-weight:600;text-decoration:none}
+.hz-bar{height:3px;background:#22425f;margin:0 0 clamp(40px,6vw,70px)}
+.hz-bar i{display:block;height:100%;background:var(--acc);transform-origin:0;transform:scaleX(0)}
+@media (max-width:760px){.hcard{grid-template-columns:1fr;grid-template-rows:46% 54%;min-height:72svh}}
+
+</style>
+
+</head>
+<body class="">
+
+<header class="hd wrap"><a class="logo" href="#">SONRÍA</a><nav><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a><a href="#preguntas">Preguntas</a><a class="btn" data-wa href="#">Turnos</a></nav></header>
+<main>
+<section class="hero" id="hero"><div class="hero-pin">
+  <div class="ph-full" id="pf" role="img" aria-label="Paciente sonriendo"></div>
+  <svg class="knock" id="knock" aria-hidden="true"><defs><mask id="km"><rect width="100%" height="100%" fill="#fff"/><text id="kt" x="50%" y="52%" text-anchor="middle" dominant-baseline="central" fill="#000">SONRÍA</text></mask></defs><rect width="100%" height="100%" fill="#f4f7f7" mask="url(#km)"/></svg>
+  <div class="h-top wrap"><span>Odontología · Belgrano</span><span>Implantes / Alineadores / Estética</span></div>
+  <div class="h-bot wrap"><p>Planificación digital, presupuesto cerrado por escrito y un equipo que te explica todo.</p><a class="btn" data-wa href="#">Agendar evaluación →</a></div>
+  <div class="h-card wrap" id="hcard"><h1>Tu sonrisa,<br>sin vueltas.</h1></div>
+</div></section>
+<section class="sec wrap"><div class="intro">
+  <div><p class="eyebrow">La clínica</p><p class="big" data-split style="margin-top:16px">Somos un equipo chico en Belgrano. Escaneamos, <em>planificamos en 3D</em> y recién después empezamos.</p></div>
+  <div class="stats" data-reveal="up"><div><strong data-count="12">12</strong><span>años</span></div><div><strong data-count="1800">1800</strong><span>pacientes</span></div><div><strong data-count="4.9">4.9</strong><span>en Google</span></div></div>
+</div></section>
+<section class="hz" id="tratamientos"><div class="sec-h wrap"><div><p class="eyebrow" style="color:#7ee0d4">Tratamientos</p><h2 class="d">Lo que hacemos</h2></div><p>Deslizá para recorrer los cuatro →</p></div>
+<div class="hz-track wrap" id="track"><article class="hcard"><figure><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=1200&q=75" alt="Implantes dentales" loading="lazy"></figure>
+<div class="hc-b"><span class="hc-n">01</span><h3>Implantes dentales</h3><p>Reemplazamos piezas perdidas con implantes planificados sobre tomografía 3D, con cirugía guiada y, cuando el caso lo permite, carga inmediata.</p><ul><li>Cirugía guiada</li><li>Tomografía 3D</li><li>Carga inmediata*</li></ul><a class="lnk" data-wa="Hola! Quiero consultar por implantes." href="#">Consultar →</a></div></article><article class="hcard"><figure><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1200&q=75" alt="Alineadores invisibles" loading="lazy"></figure>
+<div class="hc-b"><span class="hc-n">02</span><h3>Alineadores invisibles</h3><p>Ortodoncia transparente y removible. Antes de empezar ves la simulación de cada etapa y del resultado estimado.</p><ul><li>Simulación digital</li><li>Removibles</li><li>Controles periódicos</li></ul><a class="lnk" data-wa="Hola! Quiero consultar por alineadores." href="#">Consultar →</a></div></article><article class="hcard"><figure><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1200&q=75" alt="Estética dental" loading="lazy"></figure>
+<div class="hc-b"><span class="hc-n">03</span><h3>Estética dental</h3><p>Carillas, blanqueamiento y contorneado diseñados en armonía con tu rostro, con prueba previa del diseño.</p><ul><li>Diseño de sonrisa</li><li>Carillas</li><li>Blanqueamiento</li></ul><a class="lnk" data-wa="Hola! Quiero consultar por estética." href="#">Consultar →</a></div></article><article class="hcard"><figure><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=1200&q=75" alt="Rehabilitación oral" loading="lazy"></figure>
+<div class="hc-b"><span class="hc-n">04</span><h3>Rehabilitación oral</h3><p>Planes integrales para recuperar función y estética en etapas claras, con prótesis fijas sobre implantes.</p><ul><li>Prótesis sobre implantes</li><li>Plan por etapas</li></ul><a class="lnk" data-wa="Hola! Quiero consultar por rehabilitación." href="#">Consultar →</a></div></article></div><div class="wrap"><div class="hz-bar"><i id="hzbar"></i></div></div></section>
+<section class="sec wrap" id="proceso"><div class="sec-h"><div><p class="eyebrow">Proceso</p><h2 class="d" data-split>Cuatro pasos, sin sorpresas.</h2></div><p>Desde la primera consulta sabés qué vamos a hacer, cuánto tarda y cuánto cuesta.</p></div>
+<ol class="steps" role="list"><span class="fill"></span><li data-n="1"><b>Evaluación</b><p>Fotos, escaneo intraoral 3D y diagnóstico en una sola visita.</p></li><li data-n="2"><b>Diseño</b><p>Simulación del resultado estimado y plan de etapas.</p></li><li data-n="3"><b>Presupuesto</b><p>Costo total por escrito, con cuotas y opciones.</p></li><li data-n="4"><b>Tratamiento</b><p>Sesiones programadas y controles incluidos.</p></li></ol></section>
+<section class="sec wrap" id="equipo"><div class="sec-h"><div><p class="eyebrow">Equipo</p><h2 class="d" data-split>Quiénes te atienden.</h2></div></div>
+<div class="team"><article class="doc"><figure class="ph" data-reveal="clip"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=75" alt="Dra. Valeria Sosa" loading="lazy"></figure><h3>Dra. Valeria Sosa</h3><p>Implantología · M.N. 00000</p></article>
+<article class="doc"><figure class="ph" data-reveal="clip"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1000&q=75" alt="Dr. Martín Ríos" loading="lazy"></figure><h3>Dr. Martín Ríos</h3><p>Ortodoncia · M.N. 00000</p></article></div></section>
+<section class="sec wrap"><div class="sec-h"><div><p class="eyebrow">Pacientes</p><h2 class="d" data-split>Lo que nos dicen.</h2></div><p>Deslizá para leer más →</p></div><div class="voices" data-reveal="up"><article class="voice"><q>Me mostraron en pantalla cómo iba a quedar antes de empezar. Eso me dio tranquilidad.</q><div class="who"><span class="stars">★★★★★</span><span>Lucía M. · Alineadores</span></div></article><article class="voice"><q>El presupuesto del primer día fue exactamente lo que pagué. Cero sorpresas.</q><div class="who"><span class="stars">★★★★★</span><span>Federico R. · Implante unitario</span></div></article><article class="voice"><q>Llegué con miedo y me atendieron con una paciencia enorme.</q><div class="who"><span class="stars">★★★★★</span><span>Carmen T. · Rehabilitación</span></div></article><article class="voice"><q>Quería algo natural y es exactamente lo que logramos.</q><div class="who"><span class="stars">★★★★★</span><span>Josefina A. · Carillas</span></div></article></div></section>
+<section class="sec wrap" id="preguntas"><div class="faq"><h2 class="d" data-split>Preguntas frecuentes</h2><div><details><summary>¿Duele colocarse un implante?</summary><p>Se realiza con anestesia local. La mayoría de los pacientes lo describe como menos molesto que una extracción, y te damos indicaciones claras para los días posteriores.</p></details><details><summary>¿Cuánto dura un tratamiento con alineadores?</summary><p>Entre 6 y 18 meses según el caso. En la evaluación te mostramos la simulación con el tiempo estimado.</p></details><details><summary>¿Qué es la carga inmediata?</summary><p>*Colocar una corona provisoria el mismo día del implante. Solo es posible cuando el hueso y el caso lo permiten; lo evaluamos con tomografía.</p></details><details><summary>¿Trabajan con obras sociales o prepagas?</summary><p>Atendemos de forma particular y emitimos la documentación para que puedas pedir reintegro según tu cobertura.</p></details><details><summary>¿Se puede financiar?</summary><p>Sí, con cuotas con tarjeta y planes por etapas, detallados en el presupuesto escrito.</p></details></div></div></section>
+<section class="cta wrap" id="turnos"><p class="eyebrow">Turnos</p><h2 class="d" data-split>¿Arrancamos?</h2><a class="btn" data-wa href="#">Escribinos por WhatsApp →</a>
+<div class="info"><p><b>Dirección</b>Av. Cabildo 0000, Belgrano</p><p><b>Horarios</b>Lun a vie 9–20 h · Sáb 9–13 h</p><p><b>Teléfono</b>+54 9 11 0000-0000</p></div></section>
+<footer class="ft wrap"><span>Director/a médico/a: Dra. Valeria Sosa · M.N. 00000</span><span>Resultados variables según cada paciente. Imágenes ilustrativas. Sitio de demostración.</span></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../_kit/kit.js"></script>
+<script>
+Kit.init({ n: 11 });
+
+if (!Kit.reduce) {
+  const kt = document.getElementById("kt"), fit = () => kt.setAttribute("font-size", Math.round(innerWidth * (innerWidth < 700 ? .36 : .33)));
+  fit(); addEventListener("resize", fit);
+  gsap.from("#knock", { yPercent: 25, opacity: 0, duration: 1.4, ease: "expo.out" });
+  gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom bottom", scrub: true } })
+    .to(".h-top,.h-bot", { opacity: 0, duration: .1 }, 0)
+    .to("#knock", { scale: 26, ease: "power3.in", duration: .4 }, 0)
+    .to("#knock", { opacity: 0, duration: .05 }, .36)
+    .to("#hcard", { opacity: 1, y: -20, duration: .25 }, .45)
+    .fromTo("#pf", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(10% 6% 10% 6% round 30px)", ease: "power2.inOut", duration: .4 }, .6);
+  const track = document.getElementById("track"), dist = () => track.scrollWidth - innerWidth;
+  gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".hz", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: (s) => (document.getElementById("hzbar").style.transform = `scaleX(${s.progress})`) } });
+}
+
+</script>
+
+</body>
+</html>

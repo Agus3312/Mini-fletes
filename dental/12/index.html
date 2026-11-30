@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raíz Implantes · Caballito</title>
+<meta name="description" content="Implantes, alineadores invisibles y estética dental en Caballito. Planificación digital y presupuesto por escrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="../_kit/sections.css">
+<style>
+/* 12 · Raíz Implantes — implante 3D cálido que se arma con el scroll + lista que se invierte */
+:root{--bg:#f3efe8;--fg:#1f2523;--muted:#6c6f6a;--line:#ddd5c8;--acc:#1f6b67;--acc-fg:#fff;--card:#fbf8f3;--display:'Fraunces',Georgia,serif;--dw:500;--sans:'Manrope',system-ui,sans-serif}
+
+.asm{height:430vh;position:relative}
+.asm-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.asm canvas{position:absolute;inset:0;width:100%;height:100%}
+.asm .glow{position:absolute;right:-10vw;top:10vh;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,#fff8ec 0,rgba(243,239,232,0) 60%);pointer-events:none}
+.asm-copy{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none}
+.st{position:absolute;max-width:min(520px,46vw);opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.st.on{opacity:1;transform:none}
+.st h1{font-size:clamp(54px,7.4vw,124px);line-height:.92;margin:14px 0 20px}
+.st h2{font-size:clamp(40px,5vw,80px);line-height:.95;margin:12px 0 16px}
+.st h1 em,.st h2 em{color:var(--acc)}
+.st p{color:var(--muted);max-width:40ch}
+.st .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;pointer-events:auto}
+.st .tag{display:inline-flex;gap:8px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);margin:16px 6px 0 0}
+.meter{position:absolute;left:max(18px,4vw);right:max(18px,4vw);bottom:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px;color:var(--muted)}
+.meter div{border-top:2px solid var(--line);padding-top:8px;transition:border-color .4s,color .4s}
+.meter div.on{border-color:var(--acc);color:var(--fg)}
+@media (max-width:760px){.asm-copy{align-items:flex-end;padding-bottom:84px}.st{max-width:none;left:16px;right:16px;background:rgba(251,248,243,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:20px;border-radius:20px;border:1px solid var(--line)}.st h1{font-size:46px}.st h2{font-size:38px}.meter{display:none}}
+/* lista que se invierte */
+.ilist{border-top:1px solid var(--fg)}
+.irow{display:grid;grid-template-columns:70px 1fr 1fr 120px;gap:24px;align-items:center;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--fg);text-decoration:none;position:relative;isolation:isolate}
+.irow::before{content:"";position:absolute;inset:0 calc(-1*max(18px,4vw));background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.irow:hover::before{transform:scaleY(1);transform-origin:top}
+.irow:hover{color:#fff}.irow:hover p{color:#d8ece9}
+.ir-n{font-family:var(--display);font-style:italic;font-size:24px;color:var(--acc);transition:color .3s}
+.irow:hover .ir-n{color:#fff}
+.irow h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.4vw,72px);line-height:.95;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.irow:hover h3{transform:translateX(12px)}
+.irow p{color:var(--muted);font-size:15px;max-width:42ch;transition:color .3s}
+.irow img{width:120px;height:120px;object-fit:cover;border-radius:16px;transform:rotate(4deg) scale(.9);opacity:.85;transition:transform .5s,opacity .5s}
+.irow:hover img{transform:rotate(-3deg) scale(1.08);opacity:1}
+@media (max-width:760px){.irow{grid-template-columns:1fr auto;gap:8px}.irow p{grid-column:1/-1}.irow img{width:72px;height:72px;grid-row:1/3;grid-column:2}.ir-n{display:none}}
+
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+</head>
+<body class="">
+
+<header class="hd wrap"><a class="logo" href="#">Raíz<span style='color:var(--acc)'>.</span></a><nav><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a><a href="#preguntas">Preguntas</a><a class="btn" data-wa href="#">Turnos</a></nav></header>
+<main>
+<section class="asm" id="asm"><div class="asm-pin">
+  <span class="glow"></span><canvas id="gl" aria-label="Implante dental en 3D"></canvas>
+  <div class="asm-copy wrap">
+    <div class="st on" data-s="0"><p class="eyebrow">Implantes dentales · Caballito</p><h1 class="d" data-split data-split-now>Volver a <em>morder</em> con confianza.</h1><p>Scrolleá y mirá cómo se arma un implante, pieza por pieza.</p><div class="row"><a class="btn" data-wa href="#">Agendar evaluación</a><a class="btn ghost" href="#tratamientos">Tratamientos</a></div></div>
+    <div class="st" data-s="1"><p class="eyebrow">01 · El implante</p><h2 class="d">Una raíz <em>nueva</em>.</h2><p>Un tornillo de titanio biocompatible que se integra al hueso y reemplaza la raíz perdida.</p><span class="tag">Titanio grado 4</span><span class="tag">Cirugía guiada</span></div>
+    <div class="st" data-s="2"><p class="eyebrow">02 · El pilar</p><h2 class="d">El <em>conector</em>.</h2><p>Une el implante con la corona y da forma natural a la encía.</p><span class="tag">Hecho a medida</span></div>
+    <div class="st" data-s="3"><p class="eyebrow">03 · La corona</p><h2 class="d">Tu diente, <em>de vuelta</em>.</h2><p>Diseñada en 3D con el color y la forma de tus dientes vecinos.</p><span class="tag">Zirconio / porcelana</span><span class="tag">Diseño digital</span></div>
+  </div>
+  <div class="meter" id="meter"><div>01 · Implante</div><div>02 · Pilar</div><div>03 · Corona</div></div>
+</div></section>
+<section class="sec wrap"><div class="intro">
+  <div><p class="eyebrow">La clínica</p><p class="big" data-split style="margin-top:16px">Hacemos <em>implantes</em> todos los días. Por eso planificamos cada uno sobre tomografía, con tiempos y costos claros desde el primer día.</p></div>
+  <div class="stats" data-reveal="up"><div><strong data-count="15">15</strong><span>años</span></div><div><strong data-count="2600">2600</strong><span>implantes colocados</span></div><div><strong data-count="4.9">4.9</strong><span>en Google</span></div></div>
+</div></section>
+<section class="sec wrap" id="tratamientos"><div class="sec-h"><div><p class="eyebrow">Tratamientos</p><h2 class="d" data-split>Además de implantes.</h2></div><p>Pasá el mouse o tocá cada uno para consultar.</p></div><div class="ilist"><a class="irow" href="#turnos" data-wa="Hola! Quiero consultar por implantes."><span class="ir-n">01</span><h3>Implantes dentales</h3><p>Reemplazamos piezas perdidas con implantes planificados sobre tomografía 3D, con cirugía guiada y, cuando el caso lo permite, carga inmediata.</p><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=500&q=75" alt="" loading="lazy"></a><a class="irow" href="#turnos" data-wa="Hola! Quiero consultar por alineadores."><span class="ir-n">02</span><h3>Alineadores invisibles</h3><p>Ortodoncia transparente y removible. Antes de empezar ves la simulación de cada etapa y del resultado estimado.</p><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=500&q=75" alt="" loading="lazy"></a><a class="irow" href="#turnos" data-wa="Hola! Quiero consultar por estética."><span class="ir-n">03</span><h3>Estética dental</h3><p>Carillas, blanqueamiento y contorneado diseñados en armonía con tu rostro, con prueba previa del diseño.</p><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=75" alt="" loading="lazy"></a><a class="irow" href="#turnos" data-wa="Hola! Quiero consultar por rehabilitación."><span class="ir-n">04</span><h3>Rehabilitación oral</h3><p>Planes integrales para recuperar función y estética en etapas claras, con prótesis fijas sobre implantes.</p><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=500&q=75" alt="" loading="lazy"></a></div></section>
+<section class="sec wrap" id="proceso"><div class="sec-h"><div><p class="eyebrow">Proceso</p><h2 class="d" data-split>Cuatro pasos, sin sorpresas.</h2></div><p>Desde la primera consulta sabés qué vamos a hacer, cuánto tarda y cuánto cuesta.</p></div>
+<ol class="steps" role="list"><span class="fill"></span><li data-n="1"><b>Evaluación</b><p>Fotos, escaneo intraoral 3D y diagnóstico en una sola visita.</p></li><li data-n="2"><b>Diseño</b><p>Simulación del resultado estimado y plan de etapas.</p></li><li data-n="3"><b>Presupuesto</b><p>Costo total por escrito, con cuotas y opciones.</p></li><li data-n="4"><b>Tratamiento</b><p>Sesiones programadas y controles incluidos.</p></li></ol></section>
+<section class="sec wrap" id="equipo"><div class="sec-h"><div><p class="eyebrow">Equipo</p><h2 class="d" data-split>Quiénes te atienden.</h2></div></div>
+<div class="team"><article class="doc"><figure class="ph" data-reveal="clip"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=75" alt="Dr. Ezequiel Mora" loading="lazy"></figure><h3>Dr. Ezequiel Mora</h3><p>Implantología · M.N. 00000</p></article>
+<article class="doc"><figure class="ph" data-reveal="clip"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1000&q=75" alt="Dra. Paula Iturbe" loading="lazy"></figure><h3>Dra. Paula Iturbe</h3><p>Prótesis y rehabilitación · M.N. 00000</p></article></div></section>
+<section class="sec wrap"><div class="sec-h"><div><p class="eyebrow">Pacientes</p><h2 class="d" data-split>Lo que nos dicen.</h2></div><p>Deslizá para leer más →</p></div><div class="voices" data-reveal="up"><article class="voice"><q>Me mostraron en pantalla cómo iba a quedar antes de empezar. Eso me dio tranquilidad.</q><div class="who"><span class="stars">★★★★★</span><span>Lucía M. · Alineadores</span></div></article><article class="voice"><q>El presupuesto del primer día fue exactamente lo que pagué. Cero sorpresas.</q><div class="who"><span class="stars">★★★★★</span><span>Federico R. · Implante unitario</span></div></article><article class="voice"><q>Llegué con miedo y me atendieron con una paciencia enorme.</q><div class="who"><span class="stars">★★★★★</span><span>Carmen T. · Rehabilitación</span></div></article><article class="voice"><q>Quería algo natural y es exactamente lo que logramos.</q><div class="who"><span class="stars">★★★★★</span><span>Josefina A. · Carillas</span></div></article></div></section>
+<section class="sec wrap" id="preguntas"><div class="faq"><h2 class="d" data-split>Preguntas frecuentes</h2><div><details><summary>¿Duele colocarse un implante?</summary><p>Se realiza con anestesia local. La mayoría de los pacientes lo describe como menos molesto que una extracción, y te damos indicaciones claras para los días posteriores.</p></details><details><summary>¿Cuánto dura un tratamiento con alineadores?</summary><p>Entre 6 y 18 meses según el caso. En la evaluación te mostramos la simulación con el tiempo estimado.</p></details><details><summary>¿Qué es la carga inmediata?</summary><p>*Colocar una corona provisoria el mismo día del implante. Solo es posible cuando el hueso y el caso lo permiten; lo evaluamos con tomografía.</p></details><details><summary>¿Trabajan con obras sociales o prepagas?</summary><p>Atendemos de forma particular y emitimos la documentación para que puedas pedir reintegro según tu cobertura.</p></details><details><summary>¿Se puede financiar?</summary><p>Sí, con cuotas con tarjeta y planes por etapas, detallados en el presupuesto escrito.</p></details></div></div></section>
+<section class="cta wrap" id="turnos"><p class="eyebrow">Turnos</p><h2 class="d" data-split>Volvé a <em>sonreír</em> completo.</h2><a class="btn" data-wa href="#">Escribinos por WhatsApp →</a>
+<div class="info"><p><b>Dirección</b>Av. Rivadavia 0000, Caballito</p><p><b>Horarios</b>Lun a vie 9–20 h · Sáb 9–13 h</p><p><b>Teléfono</b>+54 9 11 0000-0000</p></div></section>
+<footer class="ft wrap"><span>Director/a médico/a: Dr. Ezequiel Mora · M.N. 00000</span><span>Resultados variables según cada paciente. Imágenes ilustrativas. Sitio de demostración.</span></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../_kit/kit.js"></script>
+<script>
+Kit.init({ n: 12 });
+
+</script>
+<script type="module">
+
+import { implant } from "../_kit/fx/three-fx.js";
+const fx = implant(document.getElementById("gl"), { metal: 0xd9ccb2, rim: 0xffe0b2, gum: 0xe9b0a6, x: 2.3, mScale: .6, mY: 1.25 });
+const steps = [...document.querySelectorAll(".st")], meter = [...document.querySelectorAll("#meter div")];
+ScrollTrigger.create({ trigger: "#asm", start: "top top", end: "bottom bottom", scrub: true, onUpdate: (s) => {
+  fx.set(s.progress); const k = Math.min(3, Math.floor(s.progress * 4.1));
+  steps.forEach((el, i) => el.classList.toggle("on", i === k)); meter.forEach((m, i) => m.classList.toggle("on", i < k));
+} });
+
+</script>
+</body>
+</html>

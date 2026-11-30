@@ -93,7 +93,16 @@
         document.documentElement.classList.remove("nav-open"); this.lenis && this.lenis.start();
       }));
 
-      if (opts.n) this.switcher(opts.n, opts.total || 10);
+      // Secciones comunes: header sólido al bajar y línea de proceso que se llena
+      const hd = document.querySelector(".hd");
+      if (hd) { const on = () => hd.classList.toggle("solid", scrollY > 40); on(); addEventListener("scroll", on, { passive: true }); }
+      if (gsap && !reduce) document.querySelectorAll(".steps").forEach((st) => {
+        const fill = st.querySelector(".fill"); if (!fill) return;
+        const vert = () => innerWidth <= 820;
+        gsap.fromTo(fill, { scaleX: vert() ? 1 : 0, scaleY: vert() ? 0 : 1 }, { scaleX: 1, scaleY: 1, ease: "none", scrollTrigger: { trigger: st, start: "top 75%", end: "bottom 60%", scrub: true } });
+        st.querySelectorAll("li").forEach((li, i) => gsap.from(li, { opacity: 0, y: 24, duration: .8, delay: i * .1, scrollTrigger: { trigger: st, start: "top 80%" } }));
+      });
+      if (opts.n) this.switcher(opts.n, opts.total || 20);
       window.addEventListener("load", () => window.ScrollTrigger && ScrollTrigger.refresh());
       return this;
     },

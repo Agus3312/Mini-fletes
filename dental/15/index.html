@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foco Clínica Dental · Recoleta</title>
+<meta name="description" content="Implantes, alineadores invisibles y estética dental en Recoleta. Planificación digital y presupuesto por escrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css"><link rel="stylesheet" href="../_kit/sections.css">
+<style>
+/* 15 · Foco Clínica Dental — linterna de color en portada que se achica + carrusel iluminado */
+:root{--bg:#f1eee8;--fg:#171615;--muted:#6a665f;--line:#dbd5ca;--acc:#8a6a2e;--acc-fg:#fff;--card:#fbf9f5;--display:'Young Serif',Georgia,serif;--dw:400;--sans:'Inter',system-ui,sans-serif}
+
+.hero{height:230vh;position:relative}
+.hero-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.frame{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.frame .bw{filter:grayscale(1) brightness(.55) contrast(1.05)}
+.frame .col{-webkit-mask-image:radial-gradient(circle var(--r,200px) at var(--x,62%) var(--y,40%),#000 0,#000 45%,transparent 100%);mask-image:radial-gradient(circle var(--r,200px) at var(--x,62%) var(--y,40%),#000 0,#000 45%,transparent 100%)}
+.h-copy{position:absolute;inset:auto 0 0;padding-bottom:clamp(36px,7vh,80px);color:#fff;z-index:2}
+.h-copy h1{font-size:clamp(56px,9.4vw,170px);line-height:.9;max-width:12ch;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.h-copy .row{display:flex;gap:22px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.h-copy p{max-width:36ch;color:#eee9df}
+.h-after{position:absolute;inset:auto 0 0;padding:0 18px 11vh;text-align:center;opacity:0;pointer-events:none;z-index:3}
+.h-after h2{font-size:clamp(32px,4vw,64px);max-width:20ch;line-height:1.05}
+.h-after h2 em{color:var(--acc)}
+.h-after .lbl{margin-bottom:12px}
+.h-after h2{margin:0 auto}
+/* carrusel con luz */
+.fz{overflow:hidden}
+.ftrack{display:flex;gap:clamp(16px,2.4vw,30px);width:max-content;padding-bottom:clamp(40px,6vw,70px)}
+.fcard{width:min(80vw,520px);flex:none}
+.fimg{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;margin-bottom:18px;cursor:none}
+.fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fimg .g{filter:grayscale(1) brightness(.7)}
+.fimg .c{-webkit-mask-image:radial-gradient(circle 150px at var(--x,50%) var(--y,45%),#000 0,#000 40%,transparent 100%);mask-image:radial-gradient(circle 150px at var(--x,50%) var(--y,45%),#000 0,#000 40%,transparent 100%)}
+.fcard h3{font-size:clamp(30px,3vw,46px);margin:8px 0 10px}
+.fcard p{color:var(--muted);max-width:44ch}
+.lnk{display:inline-block;margin-top:12px;color:var(--acc);font-weight:600;text-decoration:none}
+.fbar{height:2px;background:var(--line)}.fbar i{display:block;height:100%;background:var(--acc);transform-origin:0;transform:scaleX(0)}
+
+</style>
+
+</head>
+<body class="">
+
+<header class="hd wrap"><a class="logo" href="#">Foco</a><nav><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a><a href="#preguntas">Preguntas</a><a class="btn" data-wa href="#">Turnos</a></nav></header>
+<main>
+<section class="hero" id="hero"><div class="hero-pin">
+  <div class="frame" id="frame"><img class="bw" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=2000&q=75" alt=""><img class="col" id="col" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=2000&q=75" alt="Retrato de paciente"></div>
+  <div class="h-copy wrap" id="hcopy"><p class="eyebrow" style="color:#e9d6ab">Clínica dental · Recoleta</p><h1 class="d" data-split data-split-now>Ponemos el foco en vos.</h1>
+  <div class="row"><a class="btn" data-wa href="#">Agendar evaluación</a><p>Implantes, alineadores y estética dental con planificación digital.</p></div></div>
+  <div class="h-after" id="hafter"><p class="eyebrow lbl">Nuestra forma de trabajar</p><h2 class="d">Primero entendemos tu caso. <em>Después</em>, lo tratamos.</h2></div>
+</div></section>
+<section class="sec wrap"><div class="intro">
+  <div><p class="eyebrow">La clínica</p><p class="big" data-split style="margin-top:16px">Un equipo chico, turnos largos y <em>presupuesto cerrado</em> por escrito antes de empezar.</p></div>
+  <div class="stats" data-reveal="up"><div><strong data-count="12">12</strong><span>años</span></div><div><strong data-count="1800">1800</strong><span>pacientes</span></div><div><strong data-count="4.9">4.9</strong><span>en Google</span></div></div>
+</div></section>
+<section class="sec fz" id="tratamientos"><div class="sec-h wrap"><div><p class="eyebrow">Tratamientos</p><h2 class="d" data-split>Bajo la luz.</h2></div><p>Pasá el dedo o el mouse sobre cada foto para iluminarla.</p></div>
+<div class="ftrack wrap" id="ftrack"><article class="fcard"><div class="fimg"><img class="g" src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><img class="c" src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=1200&q=75" alt="Implantes dentales" loading="lazy"></div>
+<div class="fc-b"><span class="eyebrow">01</span><h3 class="d">Implantes dentales</h3><p>Reemplazamos piezas perdidas con implantes planificados sobre tomografía 3D, con cirugía guiada y, cuando el caso lo permite, carga inmediata.</p><a class="lnk" data-wa="Hola! Quiero consultar por implantes." href="#">Consultar por WhatsApp →</a></div></article><article class="fcard"><div class="fimg"><img class="g" src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><img class="c" src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1200&q=75" alt="Alineadores invisibles" loading="lazy"></div>
+<div class="fc-b"><span class="eyebrow">02</span><h3 class="d">Alineadores invisibles</h3><p>Ortodoncia transparente y removible. Antes de empezar ves la simulación de cada etapa y del resultado estimado.</p><a class="lnk" data-wa="Hola! Quiero consultar por alineadores." href="#">Consultar por WhatsApp →</a></div></article><article class="fcard"><div class="fimg"><img class="g" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><img class="c" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1200&q=75" alt="Estética dental" loading="lazy"></div>
+<div class="fc-b"><span class="eyebrow">03</span><h3 class="d">Estética dental</h3><p>Carillas, blanqueamiento y contorneado diseñados en armonía con tu rostro, con prueba previa del diseño.</p><a class="lnk" data-wa="Hola! Quiero consultar por estética." href="#">Consultar por WhatsApp →</a></div></article><article class="fcard"><div class="fimg"><img class="g" src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><img class="c" src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=1200&q=75" alt="Rehabilitación oral" loading="lazy"></div>
+<div class="fc-b"><span class="eyebrow">04</span><h3 class="d">Rehabilitación oral</h3><p>Planes integrales para recuperar función y estética en etapas claras, con prótesis fijas sobre implantes.</p><a class="lnk" data-wa="Hola! Quiero consultar por rehabilitación." href="#">Consultar por WhatsApp →</a></div></article></div><div class="wrap"><div class="fbar"><i id="fbar"></i></div></div></section>
+<section class="sec wrap" id="proceso"><div class="sec-h"><div><p class="eyebrow">Proceso</p><h2 class="d" data-split>Cuatro pasos, sin sorpresas.</h2></div><p>Desde la primera consulta sabés qué vamos a hacer, cuánto tarda y cuánto cuesta.</p></div>
+<ol class="steps" role="list"><span class="fill"></span><li data-n="1"><b>Evaluación</b><p>Fotos, escaneo intraoral 3D y diagnóstico en una sola visita.</p></li><li data-n="2"><b>Diseño</b><p>Simulación del resultado estimado y plan de etapas.</p></li><li data-n="3"><b>Presupuesto</b><p>Costo total por escrito, con cuotas y opciones.</p></li><li data-n="4"><b>Tratamiento</b><p>Sesiones programadas y controles incluidos.</p></li></ol></section>
+<section class="sec wrap" id="equipo"><div class="sec-h"><div><p class="eyebrow">Equipo</p><h2 class="d" data-split>Quiénes te atienden.</h2></div></div>
+<div class="team"><article class="doc"><figure class="ph" data-reveal="clip"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=75" alt="Dra. Inés Larralde" loading="lazy"></figure><h3>Dra. Inés Larralde</h3><p>Implantología · M.N. 00000</p></article>
+<article class="doc"><figure class="ph" data-reveal="clip"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=75" alt="Dr. Tomás Viale" loading="lazy"></figure><h3>Dr. Tomás Viale</h3><p>Ortodoncia y estética · M.N. 00000</p></article></div></section>
+<section class="sec wrap"><div class="sec-h"><div><p class="eyebrow">Pacientes</p><h2 class="d" data-split>Lo que nos dicen.</h2></div><p>Deslizá para leer más →</p></div><div class="voices" data-reveal="up"><article class="voice"><q>Me mostraron en pantalla cómo iba a quedar antes de empezar. Eso me dio tranquilidad.</q><div class="who"><span class="stars">★★★★★</span><span>Lucía M. · Alineadores</span></div></article><article class="voice"><q>El presupuesto del primer día fue exactamente lo que pagué. Cero sorpresas.</q><div class="who"><span class="stars">★★★★★</span><span>Federico R. · Implante unitario</span></div></article><article class="voice"><q>Llegué con miedo y me atendieron con una paciencia enorme.</q><div class="who"><span class="stars">★★★★★</span><span>Carmen T. · Rehabilitación</span></div></article><article class="voice"><q>Quería algo natural y es exactamente lo que logramos.</q><div class="who"><span class="stars">★★★★★</span><span>Josefina A. · Carillas</span></div></article></div></section>
+<section class="sec wrap" id="preguntas"><div class="faq"><h2 class="d" data-split>Preguntas frecuentes</h2><div><details><summary>¿Duele colocarse un implante?</summary><p>Se realiza con anestesia local. La mayoría de los pacientes lo describe como menos molesto que una extracción, y te damos indicaciones claras para los días posteriores.</p></details><details><summary>¿Cuánto dura un tratamiento con alineadores?</summary><p>Entre 6 y 18 meses según el caso. En la evaluación te mostramos la simulación con el tiempo estimado.</p></details><details><summary>¿Qué es la carga inmediata?</summary><p>*Colocar una corona provisoria el mismo día del implante. Solo es posible cuando el hueso y el caso lo permiten; lo evaluamos con tomografía.</p></details><details><summary>¿Trabajan con obras sociales o prepagas?</summary><p>Atendemos de forma particular y emitimos la documentación para que puedas pedir reintegro según tu cobertura.</p></details><details><summary>¿Se puede financiar?</summary><p>Sí, con cuotas con tarjeta y planes por etapas, detallados en el presupuesto escrito.</p></details></div></div></section>
+<section class="cta wrap" id="turnos"><p class="eyebrow">Turnos</p><h2 class="d" data-split>Encendé tu <em>sonrisa</em>.</h2><a class="btn" data-wa href="#">Escribinos por WhatsApp →</a>
+<div class="info"><p><b>Dirección</b>Av. Alvear 0000, Recoleta</p><p><b>Horarios</b>Lun a vie 9–20 h · Sáb 9–13 h</p><p><b>Teléfono</b>+54 9 11 0000-0000</p></div></section>
+<footer class="ft wrap"><span>Director/a médico/a: Dra. Inés Larralde · M.N. 00000</span><span>Resultados variables según cada paciente. Imágenes ilustrativas. Sitio de demostración.</span></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../_kit/kit.js"></script>
+<script>
+Kit.init({ n: 15 });
+
+// Linterna en portada
+const frame = document.getElementById("frame"); const L = { x: innerWidth * .6, y: innerHeight * .38, tx: innerWidth * .6, ty: innerHeight * .38 };
+document.getElementById("hero").addEventListener("pointermove", (e) => { L.tx = e.clientX; L.ty = e.clientY; });
+let t0 = performance.now();
+(function lp(t) { if (Kit.isTouch) { const k = (t - t0) / 1000; L.tx = innerWidth * (.5 + .22 * Math.sin(k * .6)); L.ty = innerHeight * (.34 + .1 * Math.sin(k * .9)); }
+  L.x += (L.tx - L.x) * .1; L.y += (L.ty - L.y) * .1; const r = frame.getBoundingClientRect();
+  frame.style.setProperty("--x", (L.x - r.left) + "px"); frame.style.setProperty("--y", (L.y - r.top) + "px"); requestAnimationFrame(lp); })(t0);
+if (!Kit.reduce) {
+  gsap.fromTo(frame, { "--r": "120px" }, { "--r": "240px", duration: 2.2, ease: "expo.out" });
+  gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom bottom", scrub: true } })
+    .to("#hcopy", { opacity: 0, y: -40, duration: .25 }, 0)
+    .to(frame, { clipPath: () => innerWidth < 700 ? "inset(13% 8% 42% 8% round 24px)" : "inset(11% 30% 36% 30% round 26px)", duration: .6, ease: "power2.inOut" }, .1)
+    .to(frame, { "--r": "900px", duration: .5 }, .2)
+    .to("#hafter", { opacity: 1, duration: .25 }, .55);
+  // Carrusel horizontal fijado
+  const tr = document.getElementById("ftrack"), dist = () => tr.scrollWidth - innerWidth;
+  gsap.to(tr, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".fz", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: (s) => (document.getElementById("fbar").style.transform = `scaleX(${s.progress})`) } });
+}
+// Luz en cada foto de tratamiento
+document.querySelectorAll(".fimg").forEach((f, i) => {
+  f.addEventListener("pointermove", (e) => { const r = f.getBoundingClientRect(); f.style.setProperty("--x", (e.clientX - r.left) + "px"); f.style.setProperty("--y", (e.clientY - r.top) + "px"); });
+  if (Kit.isTouch) { let t = i; (function lp() { t += .015; f.style.setProperty("--x", (50 + 25 * Math.sin(t)) + "%"); f.style.setProperty("--y", (45 + 15 * Math.cos(t * 1.3)) + "%"); requestAnimationFrame(lp); })(); }
+});
+
+</script>
+
+</body>
+</html>

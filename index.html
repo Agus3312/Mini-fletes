@@ -22,7 +22,12 @@ h1 em{color:var(--acc)}
 header p{color:var(--muted);max-width:46ch;margin:0}
 .legend{display:flex;gap:18px;margin-top:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 @media (max-width:820px){header{grid-template-columns:1fr}}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,32px);padding-block:clamp(36px,5vw,64px)}
+.round{padding-block:clamp(40px,6vw,80px) 0}
+.rh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.rh h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;margin:0}
+.rh p{color:var(--muted);margin:0;max-width:52ch}
+.score{grid-column:2/4;font-size:13px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,32px);padding-block:clamp(28px,4vw,48px)}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
 .card:hover{transform:translateY(-6px);border-color:#4a463d}
@@ -46,11 +51,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <body>
 <div class="wrap">
   <header>
-    <div><p class="eyebrow">Estudio · Webs para clínicas dentales</p><h1>Diez webs, de lo <em>sutil</em> a lo extremo.</h1></div>
+    <div><p class="eyebrow">Estudio · Webs para clínicas dentales</p><h1>Veinte webs para clínicas, <em>afinadas</em> con tu feedback.</h1></div>
     <div><p>Cada web es una clínica dental completa, con tratamientos, proceso, equipo, preguntas y turnos por WhatsApp. Abrí cualquiera y usá las flechas de abajo para pasar a la siguiente.</p>
       <div class="legend"><span>Intensidad de animación:</span><span class="meter"><i class="on"></i><i></i><i></i><i></i><i></i></span><span>sutil</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>extremo</span></div></div>
   </header>
-  <main class="grid" id="grid"></main>
+  <main>
+    <section class="round"><div class="rh"><h2>Ronda 2</h2><p>Combinaciones de lo que más te gustó de la ronda 1, con los servicios como protagonistas.</p></div><div class="grid" id="g2"></div></section>
+    <section class="round"><div class="rh"><h2>Ronda 1</h2><p>Las 10 primeras, de lo sutil a lo extremo, con su nota.</p></div><div class="grid" id="g1"></div></section>
+  </main>
   <footer><span>Las clínicas, nombres y matrículas son ficticios. Fotos de Unsplash.</span><a href="tablero/">Tablero de pruebas de negocios →</a></footer>
 </div>
 <script>
@@ -66,12 +74,24 @@ const webs = [
   ["Norte", "Tipografía cinética: la foto vive dentro de letras gigantes, que se convierten en una tarjeta; lista de servicios que se invierte.", 4, ["Texto con foto", "Marquesinas", "Inclinación por velocidad"]],
   ["Constelación", "Miles de partículas que se transforman en galaxia, diente, implante y sonrisa.", 5, ["Partículas 3D", "Morphing", "Interacción con mouse"]],
 ];
-document.getElementById("grid").innerHTML = webs.map(([n, d, lvl, chips], i) => {
-  const id = String(i + 1).padStart(2, "0");
-  return `<a class="card" href="dental/${id}/"><div class="thumb"><img src="dental/_thumbs/${id}.jpg" alt="Vista previa de ${n}" loading="${i < 2 ? "eager" : "lazy"}" width="800" height="500"></div>
+const scores = ["5", "7 · con fuente nueva: bien", "6", "2", "7", "4", "6.5", "7", "8.5", "6.5"];
+const webs2 = [
+  ["Sonría", "La palabra calada sobre la foto se abre hasta mostrarla entera; los tratamientos pasan en un carrusel horizontal.", 3, ["Palabra calada", "Carrusel horizontal", "Verde agua"]],
+  ["Raíz", "Implante 3D en tonos cálidos que se arma con el scroll y lista de tratamientos que se invierte.", 4, ["Implante 3D", "Lista que se invierte", "Crema y verde"]],
+  ["Lente", "Una lupa de aumento recorre la foto y cada tratamiento se abre a pantalla completa al bajar.", 3, ["Lupa", "Zoom de inmersión", "Editorial"]],
+  ["Perla", "Perla líquida iridiscente y lista de tratamientos con foto que sigue al cursor.", 4, ["Perla 3D", "Foto al cursor", "Lila y vidrio"]],
+  ["Foco", "Linterna de color en una portada que se achica a un marco; carrusel donde cada foto se ilumina.", 3, ["Linterna", "Portada que se achica", "Carrusel iluminado"]],
+  ["Órbita", "Partículas que toman la forma del tratamiento que elegís: implante, alineador, sonrisa.", 5, ["Partículas", "Servicios interactivos", "Navy y aqua"]],
+  ["Dial", "La portada se achica y los tratamientos giran en una rueda con el scroll.", 3, ["Rueda", "Portada que se achica", "Verde menta"]],
+  ["Telón", "SONRISA se parte en dos como un telón y los tratamientos son cartas que se deslizan.", 3, ["Telón tipográfico", "Mazo de cartas", "Azul"]],
+  ["Ventana", "Un mosaico de fotos que se aleja y pantalla dividida con foto que cambia con una cortina.", 3, ["Mosaico zoom-out", "Pantalla dividida", "Cortina"]],
+  ["Travesía", "Vuelo 3D entre fotos por capítulos; los tratamientos son marquesinas gigantes que se abren.", 5, ["World scroll", "Marquesinas", "Noche y dorado"]],
+];
+const card = ([n, d, lvl, chips], id, i, sc) => `<a class="card" href="dental/${id}/"><div class="thumb"><img src="dental/_thumbs/${id}.jpg" alt="Vista previa de ${n}" loading="${i < 2 ? "eager" : "lazy"}" width="800" height="500"></div>
   <div class="meta"><span class="num">${id}</span><span class="name">${n}</span><span class="meter" aria-label="Intensidad ${lvl} de 5">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= lvl ? "on" : ""}"></i>`).join("")}</span>
-  <p class="desc">${d}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</div></div></a>`;
-}).join("");
+  <p class="desc">${d}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</div>${sc ? `<span class="score">Tu nota: ${sc}/10</span>` : ""}</div></a>`;
+document.getElementById("g2").innerHTML = webs2.map((w, i) => card(w, String(i + 11), i)).join("");
+document.getElementById("g1").innerHTML = webs.map((w, i) => card(w, String(i + 1).padStart(2, "0"), i + 4, scores[i])).join("");
 </script>
 </body>
 </html>
