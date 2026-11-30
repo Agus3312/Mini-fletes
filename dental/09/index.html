@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../_kit/kit.css">
 <style>
 /* 09 · Norte — tipografía cinética: letras gigantes con foto adentro, marquesinas que siguen el scroll, inclinación por velocidad */
-:root{--paper:#f2f0eb;--ink:#0e0e0e;--red:#d9381e;--muted:#6f6b66;--line:#0e0e0e;
+:root{--paper:#f5f7f6;--ink:#0d1b2a;--red:#12a094;--muted:#5d6b78;--line:#0d1b2a;
   --disp:"Anton",Impact,sans-serif;--sans:"Sora",system-ui,sans-serif;--gut:clamp(16px,3vw,40px)}
 body{background:var(--paper);color:var(--ink);font:300 16px/1.6 var(--sans)}
 .wrap{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
@@ -93,7 +93,7 @@ details p{color:var(--muted);margin-top:10px;max-width:70ch}
 .cta h2{font-size:clamp(80px,19vw,360px);line-height:.8}
 .cta h2 span{color:var(--red)}
 .cta .row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:40px}
-footer{background:var(--ink);color:#8d8881;font-size:12px;padding-block:20px 90px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #2a2a2a}
+footer{background:var(--ink);color:#8796a5;font-size:12px;padding-block:20px 90px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #1e3044}
 .skew{will-change:transform}
 </style>
 </head>
@@ -169,7 +169,11 @@ if (!Kit.reduce) {
   // SONRISA: entra desde abajo y luego crece hasta llenar la pantalla con la foto
   gsap.from("#word", { yPercent: 60, opacity: 0, duration: 1.4, ease: "expo.out" });
   const tl = gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom bottom", scrub: true } });
-  tl.to("#word", { scale: 9, ease: "power2.in" }, 0).to("#pf", { opacity: 1, ease: "power1.in", duration: .4 }, .3).to(".hero-top,.hero-bot", { opacity: 0 }, 0);
+  tl.to(".hero-top,.hero-bot", { opacity: 0, duration: .15 }, 0)
+    .to("#word", { scale: 2.6, ease: "power2.in", duration: .3 }, 0)
+    .to("#pf", { opacity: 1, duration: .12 }, .1)
+    .to("#word", { opacity: 0, duration: .04 }, .22)
+    .fromTo("#pf", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(16% 10% 16% 10% round 28px)", ease: "power2.inOut", duration: .5 }, .35);
   // Marquesinas que avanzan con el scroll y cambian de sentido
   document.querySelectorAll(".mq").forEach((m) => {
     const inner = m.querySelector(".in"), dir = +m.dataset.dir; let x = 0, boost = 0;
