@@ -1,9 +1,8 @@
 # Pruebas de negocios
 
-Un tablero para probar 11 modelos de negocio con IA. Cada uno trae su oferta, su precio de arranque y un plan de 7 días.
+- `/` → galería de 10 webs para clínicas dentales (de sutil a extremo).
+- `/dental/01` … `/dental/10` → cada web. `dental/_kit` tiene el kit compartido (scroll suave, revelados, WhatsApp, navegador entre webs).
+- `/tablero` → tablero de los 11 negocios del video, con demos de landing y chatbot.
+- `editor-ia/` → editor de reels con IA (Whisper + ffmpeg).
 
-- `index.html`: el tablero, con checklist de progreso.
-- `demos/landing/`: una landing para negocio local que podés vender. Se edita el nombre, el WhatsApp y la dirección.
-- `demos/chatbot/`: un chatbot de atención al cliente de demo que se adapta a cualquier rubro.
-
-Para usarlo, abrí `index.html` en el navegador o publicalo gratis en GitHub Pages o Vercel.
+Sitio estático: se publica tal cual en Vercel.

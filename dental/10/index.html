@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Constelación Dental · Olivos</title>
+<meta name="description" content="Implantes, alineadores y estética dental en Olivos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+/* 10 · Constelación — miles de partículas que se transforman: galaxia → diente → implante → sonrisa */
+:root{--bg:#070b14;--txt:#e9edf5;--muted:#8a93a6;--line:#1b2335;--ice:#9cc2ff;
+  --serif:"Fraunces",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--gut:clamp(18px,4vw,56px)}
+body{background:var(--bg);color:var(--txt);font:300 17px/1.65 var(--sans)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main,footer{position:relative;z-index:1}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.02em}
+.label{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ice)}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:15px 26px;border-radius:999px;background:var(--txt);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;transition:box-shadow .3s,transform .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(156,194,255,.55)}
+.btn.o{background:transparent;color:var(--txt);border:1px solid rgba(233,237,245,.3)}
+header{position:fixed;inset:0 0 auto;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between}
+header a{text-decoration:none}
+.logo{font-family:var(--serif);font-size:24px;font-style:italic}
+header nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+header nav a:hover{color:var(--txt)}
+@media (max-width:760px){header nav a:not(:last-child){display:none}}
+/* capítulos sobre las partículas */
+.stage{min-height:100svh;display:flex;align-items:center}
+.stage .in{max-width:520px}
+.stage.r{justify-content:flex-end}
+.stage h1{font-size:clamp(56px,9.5vw,170px);line-height:.9;margin:16px 0 24px}
+.stage h2{font-size:clamp(44px,6vw,104px);line-height:.95;margin:14px 0 20px}
+.stage h1 i,.stage h2 i{color:var(--ice)}
+.stage p{color:var(--muted)}
+.stage .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+@media (max-width:760px){.stage{align-items:flex-end;padding-bottom:16vh}.stage.r{justify-content:flex-start}
+  .stage:not(:first-child) .in{background:rgba(7,11,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:22px;border-radius:18px;border:1px solid var(--line)}}
+/* contenido sólido */
+.solid{background:linear-gradient(rgba(7,11,20,0),var(--bg) 18vh)}
+.treat{padding-block:clamp(120px,16vw,220px) clamp(90px,12vw,170px)}
+.treat h2{font-size:clamp(46px,7vw,120px);line-height:.92;margin-bottom:46px}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tg article{border:1px solid var(--line);border-radius:20px;padding:26px;background:rgba(14,20,34,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .4s,transform .4s}
+.tg article:hover{border-color:var(--ice);transform:translateY(-6px)}
+.tg h3{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.05;margin-bottom:8px}
+.tg p{color:var(--muted);font-size:15px}
+@media (max-width:1000px){.tg{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.tg{grid-template-columns:1fr}.tg article{min-height:auto;gap:24px}}
+.proc{padding-bottom:clamp(90px,12vw,170px)}
+.proc h2{font-size:clamp(46px,7vw,120px);line-height:.92;margin-bottom:40px}
+.proc ol{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.proc li{border-top:1px solid var(--ice);padding-top:18px}
+.proc .n{font-family:var(--serif);font-size:44px;color:var(--ice);font-style:italic}
+.proc b{display:block;font-weight:500;font-size:18px;margin:8px 0 4px}
+.proc p{color:var(--muted);font-size:15px}
+@media (max-width:760px){.proc ol{grid-template-columns:1fr 1fr}}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:clamp(90px,12vw,170px)}
+.team article{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:14px;background:rgba(14,20,34,.6)}
+.team img{width:150px;height:180px;object-fit:cover;border-radius:12px}
+.team h3{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.05}
+.team p{color:var(--muted);font-size:14px}
+@media (max-width:760px){.team{grid-template-columns:1fr}}
+.faq{max-width:920px;margin:0 auto;padding-bottom:clamp(90px,12vw,170px)}
+.faq h2{font-size:clamp(46px,6vw,100px);text-align:center;margin-bottom:30px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ice);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px}
+.cta{text-align:center;padding-block:clamp(110px,16vw,240px)}
+.cta h2{font-size:clamp(56px,11vw,200px);line-height:.88;margin:16px 0 40px}
+.cta h2 i{color:var(--ice)}
+.cta small{display:block;margin-top:24px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding-block:24px 90px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--bg)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="wrap"><a class="logo" href="#">Constelación</a><nav><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a><a data-wa href="#">Turnos</a></nav></header>
+<main>
+  <div id="journey">
+    <section class="stage wrap"><div class="in"><p class="label" data-reveal="fade">Clínica dental · Olivos</p><h1 class="serif" data-split data-split-now>Cada detalle <i>cuenta</i>.</h1><p data-reveal="up">Implantes, alineadores y estética dental planificados con precisión digital.</p><div class="acts" data-reveal="up"><a class="btn" data-wa href="#">Agendar evaluación</a><a class="btn o" href="#tratamientos">Ver tratamientos</a></div></div></section>
+    <section class="stage r wrap"><div class="in"><p class="label">01 · Diagnóstico</p><h2 class="serif" data-split>Tu boca, en <i>miles de puntos</i>.</h2><p data-reveal="up">El escaneo intraoral registra cada pieza en 3D, sin pastas ni moldes incómodos.</p></div></section>
+    <section class="stage wrap"><div class="in"><p class="label">02 · Implantes</p><h2 class="serif" data-split>Una raíz <i>nueva</i>.</h2><p data-reveal="up">Planificamos cada implante sobre tomografía para colocarlo con guía quirúrgica.</p></div></section>
+    <section class="stage r wrap"><div class="in"><p class="label">03 · Resultado</p><h2 class="serif" data-split>Tu sonrisa, <i>completa</i>.</h2><p data-reveal="up">Coronas, carillas o alineadores que terminan el trabajo con naturalidad.</p></div></section>
+  </div>
+
+  <div class="solid">
+    <section class="treat wrap" id="tratamientos">
+      <p class="label">Tratamientos</p><h2 class="serif" data-split style="margin-top:14px">Lo que hacemos.</h2>
+      <div class="tg">
+        <article data-reveal="up"><span class="label">01</span><div><h3>Implantes</h3><p>Cirugía guiada y carga inmediata cuando el caso lo permite.</p></div></article>
+        <article data-reveal="up"><span class="label">02</span><div><h3>Alineadores</h3><p>Ortodoncia invisible con simulación digital.</p></div></article>
+        <article data-reveal="up"><span class="label">03</span><div><h3>Estética</h3><p>Carillas y blanqueamiento según tu rostro.</p></div></article>
+        <article data-reveal="up"><span class="label">04</span><div><h3>Rehabilitación</h3><p>Soluciones completas por etapas.</p></div></article>
+      </div>
+    </section>
+    <section class="proc wrap" id="proceso">
+      <h2 class="serif" data-split>Proceso</h2>
+      <ol role="list">
+        <li data-reveal="up"><span class="n">i</span><b>Evaluación</b><p>Escaneo 3D y diagnóstico.</p></li>
+        <li data-reveal="up"><span class="n">ii</span><b>Diseño</b><p>Simulación del resultado.</p></li>
+        <li data-reveal="up"><span class="n">iii</span><b>Presupuesto</b><p>Por escrito, con cuotas.</p></li>
+        <li data-reveal="up"><span class="n">iv</span><b>Tratamiento</b><p>Etapas y controles.</p></li>
+      </ol>
+    </section>
+    <section class="team wrap">
+      <article data-reveal="up"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=75" alt="Dra. Florencia Vidal" loading="lazy"><div><h3>Dra. Florencia Vidal</h3><p>Directora · Implantología · M.N. 00000</p></div></article>
+      <article data-reveal="up"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=75" alt="Dr. Andrés Cano" loading="lazy"><div><h3>Dr. Andrés Cano</h3><p>Ortodoncia · M.N. 00000</p></div></article>
+    </section>
+    <section class="faq wrap" id="preguntas">
+      <h2 class="serif" data-split>Preguntas</h2>
+      <details><summary>¿Duele colocarse un implante?</summary><p>Se realiza con anestesia local y las molestias posteriores suelen ser leves.</p></details>
+      <details><summary>¿Cuánto duran los alineadores?</summary><p>Entre 6 y 18 meses según el caso.</p></details>
+      <details><summary>¿Trabajan con obras sociales?</summary><p>Atendemos de forma particular y emitimos documentación para reintegro.</p></details>
+      <details><summary>¿Hay financiación?</summary><p>Sí, cuotas con tarjeta y planes por etapas.</p></details>
+    </section>
+    <section class="cta wrap" id="turnos"><p class="label">Turnos</p><h2 class="serif" data-split>Unamos los <i>puntos</i>.</h2><a class="btn" data-wa href="#">Escribinos por WhatsApp</a><small>Av. Maipú 0000, Olivos · Lun a vie 9–20 h</small></section>
+  </div>
+</main>
+<footer class="wrap"><span>Directora médica: Dra. Florencia Vidal · M.N. 00000</span><span>Resultados variables según cada paciente. Imágenes ilustrativas. Sitio de demostración.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../_kit/kit.js"></script>
+<script>Kit.init({ n: 10 });</script>
+<script type="module">
+import * as THREE from "three";
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
+renderer.setPixelRatio(Kit.dpr());
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, .1, 100); camera.position.z = 8;
+const N = Kit.isTouch ? 7000 : 16000, R = Math.random;
+const V = new THREE.Vector3();
+
+// Forma 0: galaxia espiral
+function galaxy(i) { const arm = i % 3, r = Math.pow(R(), .6) * 3.4, a = r * 1.6 + arm * 2.094 + (R() - .5) * .5; return V.set(Math.cos(a) * r, (R() - .5) * .25 * (3.4 - r) * .4, Math.sin(a) * r).applyAxisAngle(new THREE.Vector3(1, 0, 0), .9); }
+// Forma 1: molar (corona con cúspides + dos raíces)
+const up = new THREE.Vector3(0, 1, 0), cusps = [0, 1, 2, 3].map((k) => { const a = Math.PI / 4 + k * Math.PI / 2; return new THREE.Vector3(Math.cos(a) * .62, 1, Math.sin(a) * .62).normalize(); });
+function tooth(i) {
+  if (R() < .62) { const d = new THREE.Vector3(R() * 2 - 1, R() * 2 - 1, R() * 2 - 1).normalize(); let b = 0; cusps.forEach((c) => (b += Math.exp(-(1 - d.dot(c)) * 38) * .2)); b -= Math.exp(-(1 - d.dot(up)) * 26) * .16;
+    let x = d.x * (1 + b) * 1.12, y = d.y * (1 + b), z = d.z * (1 + b); y = y > 0 ? y * .62 : y * .5; if (y < 0) { const k = 1 - .16 * Math.min(1, -y / .5); x *= k; z *= k; } return V.set(x * 1.1, (y + .7) * 1.1, z * 1.1); }
+  const s = R() < .5 ? -1 : 1, t = R(), rad = .42 * Math.pow(1 - t, .75), a = R() * 6.283, len = 1.9;
+  return V.set(s * .5 + Math.cos(a) * rad + s * t * len * .2, -t * len, Math.sin(a) * rad).multiplyScalar(1.1).add(new THREE.Vector3(0, .65, 0));
+}
+// Forma 2: implante (rosca + cuerpo + pilar)
+function implant(i) { const q = R();
+  if (q < .5) { const t = R(), y = -2 + t * 2.8, a = t * 6.283 * 9, r = .62 + t * .08; return V.set(Math.cos(a) * r, y, Math.sin(a) * r).addScalar((R() - .5) * .05); }
+  if (q < .8) { const y = -2.1 + R() * 2.9, a = R() * 6.283, r = .5 + (y + 2.1) / 2.9 * .1; return V.set(Math.cos(a) * r, y, Math.sin(a) * r); }
+  const y = .9 + R() * 1.3, a = R() * 6.283, r = .55 - (y - .9) * .25; return V.set(Math.cos(a) * r, y, Math.sin(a) * r); }
+// Forma 3: sonrisa (labios + dos filas de dientes)
+const top = (x) => .95 - .02 * x * x, bot = (x) => -1.35 + .29 * x * x;
+function smile(i) { const k = i % 10;
+  if (k < 3) { const x = (R() * 2 - 1) * 2.72, y = (k === 0 ? top(x) + .06 : bot(x) - .06) + (R() - .5) * .14; return V.set(x, y, -.18 * x * x + (R() - .5) * .1); }
+  if (k < 8) { const c = Math.floor(R() * 7) - 3, x = c * .74 + (R() - .5) * .62, y = Math.max(bot(x) + .08, top(x) - .08 - R() * .85); return V.set(x, y, -.18 * x * x + .05); }
+  const c = Math.floor(R() * 6) - 2.5, x = c * .62 + (R() - .5) * .52, y = Math.min(top(x) - .95, bot(x) + .1 + R() * .45); return V.set(x, y, -.18 * x * x); }
+
+const shapes = [galaxy, tooth, implant, smile].map((f) => { const a = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const p = f(i); a[i * 3] = p.x; a[i * 3 + 1] = p.y; a[i * 3 + 2] = p.z; } return a; });
+const g = new THREE.BufferGeometry();
+g.setAttribute("position", new THREE.BufferAttribute(shapes[0].slice(), 3));
+shapes.forEach((s, i) => g.setAttribute("p" + i, new THREE.BufferAttribute(s, 3)));
+const rnd = new Float32Array(N); for (let i = 0; i < N; i++) rnd[i] = R(); g.setAttribute("rnd", new THREE.BufferAttribute(rnd, 1));
+const u = { uStage: { value: 0 }, uTime: { value: 0 }, uSize: { value: 2.2 * Kit.dpr() }, uMouse: { value: new THREE.Vector3(99, 99, 0) } };
+const mat = new THREE.ShaderMaterial({
+  uniforms: u, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec3 p0; attribute vec3 p1; attribute vec3 p2; attribute vec3 p3; attribute float rnd;
+  uniform float uStage; uniform float uTime; uniform float uSize; uniform vec3 uMouse; varying float vA; varying float vR;
+  void main(){
+    float s=clamp(uStage,0.,3.); float f=fract(s); float e=f*f*(3.-2.*f);
+    vec3 a = s<1. ? p0 : (s<2. ? p1 : p2); vec3 b = s<1. ? p1 : (s<2. ? p2 : p3); if(s>=3.){a=p3;b=p3;}
+    float d=clamp(e*1.25-rnd*.25,0.,1.); vec3 p=mix(a,b,d);
+    float tr=sin(d*3.14159); p+= vec3(sin(rnd*40.+uTime),cos(rnd*33.+uTime*.8),sin(rnd*21.-uTime))*tr*.6;
+    p+= vec3(sin(uTime*.6+rnd*6.28),cos(uTime*.5+rnd*6.28),0.)*.015;
+    vec4 mv=modelViewMatrix*vec4(p,1.);
+    vec3 dm=p-uMouse; float m=exp(-dot(dm,dm)*1.5); mv.xyz+=normalize(dm+1e-4)*m*.35;
+    gl_Position=projectionMatrix*mv; gl_PointSize=uSize*(.6+rnd*.9)*(7./-mv.z); vA=.55+.45*rnd; vR=rnd; }`,
+  fragmentShader: `varying float vA; varying float vR; void main(){ vec2 c=gl_PointCoord-.5; float d=length(c); if(d>.5) discard;
+    float a=smoothstep(.5,0.,d)*vA; vec3 col=mix(vec3(.62,.76,1.),vec3(1.,.97,.92),vR); gl_FragColor=vec4(col,a*.9); }`,
+});
+const pts = new THREE.Points(g, mat); scene.add(pts);
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+resize(); addEventListener("resize", resize);
+// Etapa según scroll dentro del recorrido
+let stage = 0, sStage = 0;
+ScrollTrigger.create({ trigger: "#journey", start: "top top", end: "bottom bottom", onUpdate: (s) => { const raw = s.progress * 3.2, i = Math.floor(raw), f = raw - i, e = Math.min(1, Math.max(0, (f - .3) / .4)); stage = i + e * e * (3 - 2 * e); } });
+let fade = 1; ScrollTrigger.create({ trigger: ".solid", start: "top 80%", end: "top 10%", scrub: true, onUpdate: (s) => (fade = 1 - s.progress * .75) });
+const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), mp = new THREE.Vector2(9, 9), hit = new THREE.Vector3();
+addEventListener("pointermove", (e) => { mp.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); });
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(); u.uTime.value = t;
+  sStage += (Math.min(3, stage) - sStage) * .06; u.uStage.value = sStage;
+  const wide = innerWidth / innerHeight > 1, side = [0, -1, 1, -1][Math.round(Math.min(3, sStage))];
+  pts.position.x += ((wide ? side * 2.3 + (sStage < .5 ? 2.4 : 0) : 0) - pts.position.x) * .05;
+  pts.position.y += ((wide ? 0 : 1.2) - pts.position.y) * .05;
+  const sc = wide ? 1 : .62; pts.scale.setScalar(sc);
+  const sm = Math.min(1, Math.max(0, (sStage - 2.4) / .6)); pts.rotation.y = (t * .12 + sStage * 1.2) * (1 - sm) + Math.sin(t * .4) * .35 * sm; pts.rotation.x = Math.sin(t * .2) * .1;
+  ray.setFromCamera(mp, camera); if (ray.ray.intersectPlane(plane, hit)) { pts.worldToLocal(u.uMouse.value.copy(hit)); }
+  mat.opacity = fade; u.uSize.value = 2.2 * Kit.dpr() * (.4 + .6 * fade);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

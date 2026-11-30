@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Norte Dental · Vicente López</title>
+<meta name="description" content="Implantes, alineadores y estética dental en Vicente López.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+/* 09 · Norte — tipografía cinética: letras gigantes con foto adentro, marquesinas que siguen el scroll, inclinación por velocidad */
+:root{--paper:#f2f0eb;--ink:#0e0e0e;--red:#d9381e;--muted:#6f6b66;--line:#0e0e0e;
+  --disp:"Anton",Impact,sans-serif;--sans:"Sora",system-ui,sans-serif;--gut:clamp(16px,3vw,40px)}
+body{background:var(--paper);color:var(--ink);font:300 16px/1.6 var(--sans)}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+.disp{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.84;letter-spacing:-.005em}
+.tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:16px 26px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em;transition:background .25s}
+.btn:hover{background:var(--ink)}
+header{position:fixed;inset:0 0 auto;z-index:50;height:60px;display:flex;align-items:center;justify-content:space-between;mix-blend-mode:difference;color:#fff}
+header a{text-decoration:none}
+.logo{font-family:var(--disp);font-size:26px;letter-spacing:.02em}
+header nav{display:flex;gap:22px}
+@media (max-width:700px){header nav a:not(:last-child){display:none}}
+/* hero: SONRISA con foto adentro que se aleja */
+.hero{height:230vh;position:relative}
+.hero-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.word{font-family:var(--disp);font-size:31vw;line-height:.8;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;
+  background:url("https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=2000&q=75") center 38%/cover;
+  -webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
+.hero-top{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:space-between;gap:20px}
+.hero-top p{max-width:30ch}
+.hero-bot{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.photo-full{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=2000&q=75") center 38%/cover;opacity:0;pointer-events:none}
+@media (max-width:700px){.word{font-size:34vw}.hero-top{flex-direction:column}.hero-bot{bottom:78px}}
+/* marquesinas */
+.mq{overflow:hidden;border-block:2px solid var(--ink);padding:10px 0;white-space:nowrap}
+.mq .in{display:inline-flex;will-change:transform}
+.mq span{font-family:var(--disp);font-size:clamp(60px,10vw,170px);text-transform:uppercase;line-height:.95;padding-right:.35em}
+.mq span:nth-child(even){-webkit-text-stroke:2px var(--ink);color:transparent}
+.mq.red{background:var(--red);color:var(--paper);border-color:var(--red)}
+.mq.red span:nth-child(even){-webkit-text-stroke-color:var(--paper)}
+/* manifiesto */
+.mani{padding-block:clamp(90px,12vw,170px);display:grid;grid-template-columns:1fr 2fr;gap:var(--gut)}
+.mani p.big{font-size:clamp(28px,3.6vw,56px);line-height:1.12;font-weight:300;letter-spacing:-.02em}
+.mani p.big b{font-weight:600;color:var(--red)}
+@media (max-width:760px){.mani{grid-template-columns:1fr}}
+/* lista de tratamientos invertible */
+.list{border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:90px 1fr 1fr 110px;gap:20px;align-items:center;padding:clamp(14px,2vw,24px) var(--gut);border-bottom:2px solid var(--ink);text-decoration:none;position:relative;overflow:hidden;isolation:isolate}
+.item::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.item:hover::before{transform:scaleY(1);transform-origin:top}
+.item:hover{color:var(--paper)}
+.item h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(46px,8vw,140px);line-height:.85}
+.item p{font-size:15px;max-width:36ch}
+.item img{width:110px;height:110px;object-fit:cover;filter:grayscale(1);transition:filter .4s,transform .45s}
+.item:hover img{filter:none;transform:rotate(-4deg) scale(1.08)}
+@media (max-width:760px){.item{grid-template-columns:1fr;gap:6px}.item img{display:none}}
+/* números */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.nums div{padding:clamp(20px,3vw,40px) var(--gut);border-right:2px solid var(--ink)}
+.nums div:last-child{border-right:0}
+.nums strong{font-family:var(--disp);font-weight:400;font-size:clamp(80px,13vw,230px);line-height:.85;display:block}
+@media (max-width:700px){.nums{grid-template-columns:1fr}.nums div{border-right:0;border-bottom:2px solid var(--ink)}}
+/* proceso */
+.proc{padding-block:clamp(90px,12vw,170px)}
+.proc h2{font-size:clamp(70px,14vw,260px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);margin-top:40px}
+.steps li{border-top:2px solid var(--ink);padding-top:16px}
+.steps .n{font-family:var(--disp);font-size:72px;line-height:1;color:var(--red)}
+.steps b{display:block;font-weight:600;font-size:18px;margin:8px 0 4px}
+.steps p{color:var(--muted);font-size:15px}
+@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink)}
+.team article{padding:var(--gut);border-right:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
+.team article:last-child{border-right:0}
+.team img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.team h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(40px,4.4vw,72px);line-height:.9}
+@media (max-width:760px){.team{grid-template-columns:1fr}.team article{border-right:0;border-bottom:2px solid var(--ink)}}
+/* faq */
+.faq{padding-block:clamp(90px,12vw,170px)}
+.faq h2{font-size:clamp(70px,14vw,260px);margin-bottom:30px}
+details{border-top:2px solid var(--ink);padding:18px 0}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:clamp(18px,2vw,26px);text-transform:uppercase;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--disp);font-size:1.4em;line-height:.8;color:var(--red);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:70ch}
+.cta{background:var(--ink);color:var(--paper);padding-block:clamp(70px,10vw,140px)}
+.cta h2{font-size:clamp(80px,19vw,360px);line-height:.8}
+.cta h2 span{color:var(--red)}
+.cta .row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:40px}
+footer{background:var(--ink);color:#8d8881;font-size:12px;padding-block:20px 90px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #2a2a2a}
+.skew{will-change:transform}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="logo" href="#">Norte</a><nav class="tag"><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#faq">FAQ</a><a data-wa href="#">Turnos ↗</a></nav></header>
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-pin">
+      <div class="photo-full" id="pf"></div>
+      <div class="word" id="word" aria-label="Sonrisa">Sonrisa</div>
+      <div class="hero-top wrap tag"><p>Norte Dental<br>Vicente López</p><p>Implantes / Alineadores / Estética / Rehabilitación</p></div>
+      <div class="hero-bot wrap"><p class="tag">(Scrolleá)</p><a class="btn" data-wa href="#">Turno de evaluación ↗</a></div>
+    </div>
+  </section>
+
+  <div class="mq" data-dir="1"><div class="in"><span>Implantes</span><span>Alineadores</span><span>Carillas</span><span>Implantes</span><span>Alineadores</span><span>Carillas</span></div></div>
+
+  <section class="mani wrap skew">
+    <p class="tag">(Manifiesto)</p>
+    <p class="big" data-split>Sin vueltas. Diagnóstico con <b>escaneo 3D</b>, simulación del resultado y <b>presupuesto cerrado por escrito</b> antes de empezar. Después, el tratamiento en las etapas que acordemos.</p>
+  </section>
+
+  <section id="tratamientos">
+    <div class="list">
+      <a class="item" href="#turnos"><span class="tag">(01)</span><h3>Implantes</h3><p>Cirugía guiada por tomografía. Carga inmediata cuando el caso lo permite.</p><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=300&h=300&q=70" alt="" loading="lazy"></a>
+      <a class="item" href="#turnos"><span class="tag">(02)</span><h3>Alineadores</h3><p>Ortodoncia invisible con simulación de cada etapa.</p><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=300&h=300&q=70" alt="" loading="lazy"></a>
+      <a class="item" href="#turnos"><span class="tag">(03)</span><h3>Carillas</h3><p>Diseño de sonrisa en porcelana o resina.</p><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&h=300&q=70" alt="" loading="lazy"></a>
+      <a class="item" href="#turnos"><span class="tag">(04)</span><h3>Blanqueo</h3><p>Supervisado, en consultorio o en casa.</p><img src="https://images.unsplash.com/photo-1609207825181-52d3214556dd?auto=format&fit=crop&w=300&h=300&q=70" alt="" loading="lazy"></a>
+    </div>
+    <div class="nums">
+      <div><span class="tag">Años</span><strong data-count="18">18</strong></div>
+      <div><span class="tag">Pacientes</span><strong data-count="3200">3200</strong></div>
+      <div><span class="tag">Google</span><strong data-count="4.9">4.9</strong></div>
+    </div>
+  </section>
+
+  <div class="mq red" data-dir="-1"><div class="in"><span>Sin sorpresas</span><span>Presupuesto escrito</span><span>Sin sorpresas</span><span>Presupuesto escrito</span></div></div>
+
+  <section class="proc wrap skew" id="proceso">
+    <h2 class="disp" data-split>Proceso</h2>
+    <ol class="steps" role="list">
+      <li data-reveal="up"><span class="n">01</span><b>Evaluación</b><p>Escaneo 3D, fotos y diagnóstico.</p></li>
+      <li data-reveal="up"><span class="n">02</span><b>Simulación</b><p>Ves el resultado estimado.</p></li>
+      <li data-reveal="up"><span class="n">03</span><b>Presupuesto</b><p>Cerrado y por escrito.</p></li>
+      <li data-reveal="up"><span class="n">04</span><b>Tratamiento</b><p>Por etapas, con controles.</p></li>
+    </ol>
+  </section>
+
+  <section class="team">
+    <article><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=70" alt="Dra. Carla Montes" loading="lazy"><div><p class="tag">Directora · M.N. 00000</p><h3>Dra. Carla Montes</h3><p>Implantología</p></div></article>
+    <article><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=70" alt="Dr. Bruno Salas" loading="lazy"><div><p class="tag">M.N. 00000</p><h3>Dr. Bruno Salas</h3><p>Ortodoncia y estética</p></div></article>
+  </section>
+
+  <section class="faq wrap skew" id="faq">
+    <h2 class="disp" data-split>FAQ</h2>
+    <details><summary>¿Duele el implante?</summary><p>Se coloca con anestesia local. Las molestias posteriores suelen ser leves y se controlan con la medicación indicada.</p></details>
+    <details><summary>¿Cuánto tardan los alineadores?</summary><p>Entre 6 y 18 meses según el caso.</p></details>
+    <details><summary>¿Obras sociales?</summary><p>Atendemos de forma particular y te damos la documentación para reintegro.</p></details>
+    <details><summary>¿Cuotas?</summary><p>Sí, con tarjeta y por etapas.</p></details>
+  </section>
+
+  <section class="cta wrap" id="turnos"><h2 class="disp" data-split>Hablemos<span>.</span></h2><div class="row"><p class="tag">Av. Maipú 0000, Vicente López<br>Lun a vie 9–20 h · Sáb 9–13 h</p><a class="btn" data-wa href="#">Escribinos por WhatsApp ↗</a></div></section>
+</main>
+<footer class="wrap"><span>Directora médica: Dra. Carla Montes · M.N. 00000</span><span>Resultados variables según cada paciente. Imágenes ilustrativas. Sitio de demostración.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../_kit/kit.js"></script>
+<script>
+Kit.init({ n: 9 });
+if (!Kit.reduce) {
+  // SONRISA: entra desde abajo y luego crece hasta llenar la pantalla con la foto
+  gsap.from("#word", { yPercent: 60, opacity: 0, duration: 1.4, ease: "expo.out" });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom bottom", scrub: true } });
+  tl.to("#word", { scale: 9, ease: "power2.in" }, 0).to("#pf", { opacity: 1, ease: "power1.in", duration: .4 }, .3).to(".hero-top,.hero-bot", { opacity: 0 }, 0);
+  // Marquesinas que avanzan con el scroll y cambian de sentido
+  document.querySelectorAll(".mq").forEach((m) => {
+    const inner = m.querySelector(".in"), dir = +m.dataset.dir; let x = 0, boost = 0;
+    gsap.ticker.add(() => {
+      const v = Kit.lenis ? Kit.lenis.velocity : 0; boost += (v * .6 - boost) * .1;
+      x -= (1.2 + Math.abs(boost)) * dir * (boost < 0 ? -1 : 1);
+      const w = inner.scrollWidth / 2; if (x <= -w) x += w; if (x > 0) x -= w;
+      inner.style.transform = `translateX(${x}px)`;
+    });
+  });
+  // Inclinación según la velocidad del scroll
+  const skews = gsap.utils.toArray(".skew"); let sk = 0;
+  gsap.ticker.add(() => { const v = Kit.lenis ? Kit.lenis.velocity : 0; sk += (Math.max(-8, Math.min(8, v * .35)) - sk) * .12; skews.forEach((s) => (s.style.transform = `skewY(${(-sk).toFixed(2)}deg)`)); });
+}
+</script>
+</body>
+</html>

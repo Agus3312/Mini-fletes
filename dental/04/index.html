@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porcelana Estudio Dental · Núñez</title>
+<meta name="description" content="Estética dental, carillas de porcelana, implantes y alineadores en Núñez.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+/* 04 · Porcelana — pieza dental 3D de porcelana que acompaña todo el scroll */
+:root{--bg:#edf0f2;--ink:#101820;--muted:#5d6872;--line:#cfd6dc;--blue:#2f5d7c;--glass:rgba(255,255,255,.55);
+  --disp:"Italiana",Didot,serif;--sans:"Outfit",system-ui,sans-serif;--gut:clamp(18px,4vw,56px)}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:.01em}
+.label{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;transition:transform .35s,box-shadow .35s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(16,24,32,.25)}
+header{position:fixed;inset:0 0 auto;z-index:50;height:74px;display:flex;align-items:center;justify-content:space-between}
+header a{text-decoration:none}
+.logo{font-family:var(--disp);font-size:30px}
+.pill{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7)}
+.pill a{padding:9px 16px;border-radius:999px;font-size:14px}
+.pill a:hover{background:#fff}
+@media (max-width:760px){.pill a:not(:last-child){display:none}}
+section{position:relative}
+.hero{min-height:100svh;display:flex;align-items:center}
+.hero .in{max-width:620px}
+.hero h1{font-size:clamp(58px,9.6vw,170px);line-height:.9;margin:18px 0 26px}
+.hero p{color:var(--muted);max-width:38ch;margin-bottom:32px}
+@media (max-width:760px){.hero{align-items:flex-end;padding-bottom:110px}.hero h1{font-size:clamp(52px,15vw,80px)}}
+@media (max-width:760px){.scrollhint{display:none}}
+.scrollhint{position:absolute;bottom:28px;right:var(--gut);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.split{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.split .txt{grid-column:2;max-width:520px}
+.split.l .txt{grid-column:1}
+.split h2{font-size:clamp(46px,6.4vw,110px);line-height:.92;margin:16px 0 24px}
+.split p{color:var(--muted)}
+.facts{display:flex;gap:34px;margin-top:30px}
+.facts strong{font-family:var(--disp);font-size:clamp(46px,5vw,76px);font-weight:400;display:block;line-height:1}
+.facts span{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.split{grid-template-columns:1fr;align-items:end;padding-bottom:12vh}.split .txt,.split.l .txt{grid-column:1;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:24px;border-radius:22px}}
+/* tratamientos en vidrio */
+.treat{padding-block:clamp(90px,12vw,160px)}
+.treat h2{font-size:clamp(46px,6.4vw,110px);line-height:.92;text-align:center;margin-bottom:50px}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tcard{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s}
+.tcard:hover{transform:translateY(-8px);background:rgba(255,255,255,.8)}
+.tcard .n{font-family:var(--disp);font-size:44px;color:var(--blue)}
+.tcard h3{font-family:var(--disp);font-weight:400;font-size:32px;line-height:1;margin-bottom:10px}
+.tcard p{color:var(--muted);font-size:15px}
+@media (max-width:1000px){.tgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tgrid{grid-template-columns:1fr}.tcard{min-height:auto;gap:30px}}
+/* galería + proceso */
+.gallery{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;padding-bottom:clamp(90px,12vw,160px)}
+.gallery figure{border-radius:24px;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery .a{aspect-ratio:4/3}.gallery .b{aspect-ratio:3/4}
+@media (max-width:760px){.gallery{grid-template-columns:1fr}.gallery .b{aspect-ratio:4/3}}
+.proc{padding-bottom:clamp(90px,12vw,160px)}
+.proc ol{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.proc li{border-top:1px solid var(--ink);padding-top:18px}
+.proc b{font-weight:500;display:block;margin:8px 0 6px;font-size:18px}
+.proc p{color:var(--muted);font-size:15px}
+.proc h2{font-size:clamp(44px,6vw,100px);line-height:.92}
+@media (max-width:760px){.proc ol{grid-template-columns:1fr 1fr}}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-bottom:clamp(90px,12vw,160px)}
+.doc{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:14px;display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;border:1px solid rgba(255,255,255,.8)}
+.doc img{width:140px;height:170px;object-fit:cover;border-radius:16px}
+.doc h3{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.05}
+.doc p{color:var(--muted);font-size:14px}
+@media (max-width:760px){.team{grid-template-columns:1fr}}
+.faq{max-width:900px;margin:0 auto;padding-bottom:clamp(90px,12vw,160px)}
+.faq h2{font-size:clamp(44px,6vw,100px);line-height:.92;text-align:center;margin-bottom:30px}
+details{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:20px 24px;margin-bottom:10px;border:1px solid rgba(255,255,255,.8)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";transition:transform .3s;color:var(--blue)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px}
+.cta{min-height:90svh;display:grid;place-items:center;text-align:center}
+.cta h2{font-size:clamp(58px,11vw,200px);line-height:.86;margin:18px 0 36px}
+.cta small{display:block;margin-top:24px;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;padding-block:24px 90px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="wrap"><a class="logo" href="#">Porcelana</a><nav class="pill"><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a><a data-wa href="#">Turnos</a></nav></header>
+<main>
+  <section class="hero wrap" data-pose="hero">
+    <div class="in">
+      <p class="label" data-reveal="fade">Estudio dental · Núñez</p>
+      <h1 class="disp" data-split data-split-now>Pieza por pieza.</h1>
+      <p data-reveal="up">Estética dental, implantes y alineadores diseñados con la delicadeza de la porcelana y la exactitud de lo digital.</p>
+      <a class="btn" data-wa href="#" data-reveal="up">Agendar evaluación →</a>
+    </div>
+    <span class="scrollhint">Girá la pieza con el scroll ↓</span>
+  </section>
+
+  <section class="split wrap" data-pose="right">
+    <div class="txt"><p class="label">Diseño de sonrisa</p><h2 class="disp" data-split>Forma, color y luz.</h2><p data-reveal="up">Cada carilla se diseña en 3D según tu rostro, el tono de tu piel y la forma en que sonreís. Antes de tocar un diente, ves el resultado estimado en pantalla.</p>
+      <div class="facts" data-reveal="up"><div><strong data-count="0.3">0.3</strong><span>mm, espesor mínimo de carilla</span></div><div><strong data-count="3">3</strong><span>visitas promedio</span></div></div></div>
+  </section>
+
+  <section class="split l wrap" data-pose="left">
+    <div class="txt"><p class="label">Implantes</p><h2 class="disp" data-split>Raíces nuevas.</h2><p data-reveal="up">Un implante reemplaza la raíz de la pieza perdida. Lo planificamos con tomografía y guía quirúrgica para una colocación precisa y una recuperación más cómoda.</p></div>
+  </section>
+
+  <section class="treat wrap" id="tratamientos" data-pose="top">
+    <h2 class="disp" data-split>Tratamientos</h2>
+    <div class="tgrid">
+      <article class="tcard" data-reveal="up"><span class="n">i</span><div><h3>Carillas de porcelana</h3><p>Láminas finas que corrigen forma y color con mínimo desgaste.</p></div></article>
+      <article class="tcard" data-reveal="up"><span class="n">ii</span><div><h3>Implantes</h3><p>Cirugía guiada y prótesis estética sobre implante.</p></div></article>
+      <article class="tcard" data-reveal="up"><span class="n">iii</span><div><h3>Alineadores</h3><p>Ortodoncia invisible con simulación de cada etapa.</p></div></article>
+      <article class="tcard" data-reveal="up"><span class="n">iv</span><div><h3>Blanqueamiento</h3><p>Tratamiento supervisado, en consultorio o en casa.</p></div></article>
+    </div>
+  </section>
+
+  <section class="gallery wrap" data-pose="hide">
+    <figure class="a" data-reveal="clip"><img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1600&q=75" alt="Consultorio" loading="lazy"></figure>
+    <figure class="b" data-reveal="clip"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1000&q=75" alt="Paciente sonriendo" loading="lazy"></figure>
+  </section>
+
+  <section class="proc wrap" id="proceso" data-pose="hide">
+    <p class="label">Proceso</p><h2 class="disp" data-split>Cómo trabajamos</h2>
+    <ol role="list">
+      <li data-reveal="up"><span class="label">01</span><b>Evaluación</b><p>Fotos, escaneo y diagnóstico en una visita.</p></li>
+      <li data-reveal="up"><span class="label">02</span><b>Mock-up digital</b><p>Ves tu sonrisa estimada antes de decidir.</p></li>
+      <li data-reveal="up"><span class="label">03</span><b>Presupuesto escrito</b><p>Costo total, etapas y financiación.</p></li>
+      <li data-reveal="up"><span class="label">04</span><b>Tratamiento</b><p>Sesiones programadas y controles incluidos.</p></li>
+    </ol>
+  </section>
+
+  <section class="team wrap" id="equipo" data-pose="hide">
+    <article class="doc" data-reveal="up"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=75" alt="Dra. Sofía Arce" loading="lazy"><div><h3>Dra. Sofía Arce</h3><p>Directora · Estética y rehabilitación · M.N. 00000</p></div></article>
+    <article class="doc" data-reveal="up"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=75" alt="Dr. Nicolás Paz" loading="lazy"><div><h3>Dr. Nicolás Paz</h3><p>Implantología · M.N. 00000</p></div></article>
+  </section>
+
+  <section class="faq wrap" data-pose="hide">
+    <h2 class="disp" data-split>Preguntas</h2>
+    <details><summary>¿Las carillas dañan mis dientes?</summary><p>Las carillas de porcelana requieren un desgaste mínimo, y en algunos casos ninguno. Lo evaluamos en cada pieza.</p></details>
+    <details><summary>¿Cuánto duran las carillas?</summary><p>Con buena higiene y controles, muchos años. Te explicamos los cuidados en detalle.</p></details>
+    <details><summary>¿Duele el implante?</summary><p>Se realiza con anestesia local; la mayoría de los pacientes lo describe como una molestia leve.</p></details>
+    <details><summary>¿Se puede financiar?</summary><p>Sí, en cuotas con tarjeta o por etapas.</p></details>
+  </section>
+
+  <section class="cta wrap" data-pose="final"><div><p class="label">Turnos</p><h2 class="disp" data-split>Tu turno, tu pieza.</h2><a class="btn" data-wa href="#">Escribinos por WhatsApp →</a><small>Av. del Libertador 0000, Núñez · Lun a vie 9–19 h</small></div></section>
+</main>
+<footer class="wrap"><span>Directora médica: Dra. Sofía Arce · M.N. 00000</span><span>Resultados variables según cada paciente. Imágenes ilustrativas. Sitio de demostración.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../_kit/kit.js"></script>
+<script>Kit.init({ n: 4 });</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Kit.dpr());
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+camera.position.set(0, 0, 9);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+
+// Molar estilizado: corona con 4 cúspides + dos raíces separadas
+const mat = new THREE.MeshPhysicalMaterial({ color: 0xf7f4ee, roughness: .22, clearcoat: 1, clearcoatRoughness: .12, sheen: .6, sheenColor: new THREE.Color(0xdfe8ff), envMapIntensity: 1.1 });
+function crownGeometry() {
+  const g = new THREE.SphereGeometry(1, 180, 140), p = g.attributes.position, d = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  const cusps = [0, 1, 2, 3].map((k) => { const a = Math.PI / 4 + k * Math.PI / 2; return new THREE.Vector3(Math.cos(a) * .62, 1, Math.sin(a) * .62).normalize(); });
+  for (let i = 0; i < p.count; i++) {
+    d.fromBufferAttribute(p, i).normalize();
+    let bump = 0; cusps.forEach((c) => (bump += Math.exp(-(1 - d.dot(c)) * 38) * .2));
+    bump -= Math.exp(-(1 - d.dot(up)) * 26) * .16;
+    const r = 1 + bump;
+    let x = d.x * r * 1.12, y = d.y * r, z = d.z * r * .98;
+    y = y > 0 ? y * .62 : y * .5;                     // corona baja y ancha
+    if (y < 0) { const k = 1 - .16 * Math.min(1, -y / .5); x *= k; z *= k; } // cuello
+    p.setXYZ(i, x, y + .1, z);
+  }
+  g.computeVertexNormals(); return g;
+}
+function rootGeometry(len) {
+  const pts = [];
+  for (let i = 0; i <= 24; i++) { const t = i / 24; pts.push(new THREE.Vector2(Math.max(.02, .42 * Math.pow(1 - t, .75) * (1 - .1 * Math.sin(t * 9))), -t * len)); }
+  pts.push(new THREE.Vector2(0, -len - .02));
+  return new THREE.LatheGeometry(pts, 64);
+}
+const tooth = new THREE.Group();
+tooth.add(new THREE.Mesh(crownGeometry(), mat));
+[-1, 1].forEach((sgn, i) => {
+  const r = new THREE.Mesh(rootGeometry(i ? 1.75 : 1.95), mat);
+  r.position.set(sgn * .5, -.12, 0); r.rotation.z = sgn * .2; tooth.add(r);
+});
+tooth.position.y = .55; tooth.rotation.set(.25, 0, .08);
+const pivot = new THREE.Group(); pivot.add(tooth); scene.add(pivot);
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
+scene.add(new THREE.AmbientLight(0xdfe7f0, .35));
+// Anillo fino de órbita
+const ring = new THREE.Mesh(new THREE.TorusGeometry(2.1, .006, 8, 200), new THREE.MeshBasicMaterial({ color: 0x2f5d7c, transparent: true, opacity: .35 }));
+ring.rotation.x = Math.PI / 2.3; pivot.add(ring);
+
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+resize(); addEventListener("resize", resize);
+
+// Poses por sección
+const wide = () => innerWidth / innerHeight > 1;
+const poses = {
+  hero: () => wide() ? { x: 2.1, y: -.1, s: 1.15, o: 1 } : { x: 0, y: 1.75, s: .58, o: 1 },
+  right: () => wide() ? { x: -2.2, y: 0, s: 1.35, o: 1 } : { x: 0, y: .9, s: 1, o: 1 },
+  left: () => wide() ? { x: 2.3, y: -.2, s: 1.35, o: 1 } : { x: 0, y: .9, s: 1, o: 1 },
+  top: () => wide() ? { x: 0, y: 2.6, s: .7, o: 1 } : { x: 0, y: 3.2, s: .6, o: .9 },
+  hide: () => ({ x: 0, y: 6, s: .6, o: 0 }),
+  final: () => ({ x: 0, y: 0, s: 1.6, o: .35 }),
+};
+const cur = { x: 2, y: 0, s: 1, o: 1, spin: 0 }, tgt = { ...cur };
+let pose = "hero";
+document.querySelectorAll("[data-pose]").forEach((sec) => {
+  ScrollTrigger.create({ trigger: sec, start: "top 55%", end: "bottom 55%", onToggle: (st) => { if (st.isActive) pose = sec.dataset.pose; } });
+});
+ScrollTrigger.create({ start: 0, end: "max", onUpdate: (st) => (tgt.spin = st.progress * Math.PI * 6) });
+let mx = 0, my = 0;
+addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+let running = true;
+document.addEventListener("visibilitychange", () => (running = !document.hidden));
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  if (!running) return;
+  const t = clock.getElapsedTime(), P = poses[pose]();
+  const k = Kit.reduce ? 1 : .06;
+  cur.x += (P.x - cur.x) * k; cur.y += (P.y - cur.y) * k; cur.s += (P.s - cur.s) * k; cur.o += (P.o - cur.o) * k;
+  cur.spin += (tgt.spin - cur.spin) * .08;
+  pivot.position.set(cur.x, cur.y + Math.sin(t * .8) * .06, 0);
+  pivot.scale.setScalar(cur.s);
+  tooth.rotation.y = cur.spin + t * .15 + mx * .5;
+  tooth.rotation.x = .25 + my * .3;
+  ring.rotation.z = t * .2;
+  mat.opacity = cur.o; mat.transparent = cur.o < .99; ring.material.opacity = .35 * cur.o;
+  pivot.visible = cur.o > .02;
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

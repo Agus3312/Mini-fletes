@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen Clínica Dental · Palermo</title>
+<meta name="description" content="Implantes, alineadores y estética dental en Palermo. Tecnología digital y atención personalizada.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+/* 03 · Lumen — lujo nocturno: linterna que revela color, tarjetas apiladas, dorado y grano */
+:root{--night:#0c0b0a;--coal:#161412;--gold:#c8a96a;--gold2:#ecd9a8;--txt:#ece6da;--muted:#958c7e;--line:#2b2723;
+  --serif:"Cormorant",Garamond,serif;--sans:"Jost",system-ui,sans-serif;--gut:clamp(18px,4vw,56px)}
+body{background:var(--night);color:var(--txt);font:300 17px/1.7 var(--sans)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.gold .k-word,.gold{background:linear-gradient(100deg,var(--gold) 20%,var(--gold2) 45%,var(--gold) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase;border-radius:999px;position:relative;overflow:hidden;transition:color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.btn:hover{color:var(--night)}.btn:hover::before{transform:none}
+.btn{isolation:isolate}
+header{position:fixed;inset:0 0 auto;z-index:50;height:76px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(var(--night),transparent)}
+header a{text-decoration:none}
+.logo{font-family:var(--serif);font-size:28px;letter-spacing:.12em}
+.logo span{color:var(--gold)}
+header nav{display:flex;gap:30px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header nav a:hover{color:var(--gold2)}
+@media (max-width:820px){header nav{display:none}}
+/* hero con linterna */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;cursor:none}
+.hero .bw,.hero .col{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hero .bw{filter:grayscale(1) brightness(.32) contrast(1.1)}
+.hero .col{filter:brightness(.9);-webkit-mask-image:radial-gradient(circle var(--r,190px) at var(--x,70%) var(--y,40%),#000 0,#000 40%,transparent 100%);mask-image:radial-gradient(circle var(--r,190px) at var(--x,70%) var(--y,40%),#000 0,#000 40%,transparent 100%)}
+.hero .copy{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px);z-index:2;pointer-events:none}
+.hero h1{font-size:clamp(56px,10vw,176px);line-height:.88;max-width:11ch}
+.hero .sub{display:flex;gap:28px;align-items:center;margin-top:28px;flex-wrap:wrap;pointer-events:auto}
+.hero .sub p{color:var(--muted);max-width:36ch;font-size:15px}
+.ring{position:absolute;z-index:3;width:70px;height:70px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:10px;letter-spacing:.2em;color:var(--gold2)}
+@media (pointer:coarse){.ring{display:none}.hero{cursor:auto}}
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);padding-block:clamp(100px,14vw,200px);align-items:end}
+.intro h2{font-size:clamp(40px,5.4vw,86px);line-height:1}
+.intro p{color:var(--muted)}
+.stats{display:flex;gap:clamp(24px,5vw,72px);margin-top:40px}
+.stats strong{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6vw,90px);line-height:1;color:var(--gold2);display:block}
+.stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:820px){.intro{grid-template-columns:1fr}}
+/* tarjetas apiladas */
+.stack{padding-bottom:clamp(60px,8vw,120px)}
+.stack-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;flex-wrap:wrap;gap:12px}
+.stack-head h2{font-size:clamp(44px,7vw,116px);line-height:.9}
+.card{position:sticky;top:calc(96px + var(--i)*22px);height:min(78svh,640px);margin-bottom:6vh;border-radius:22px;overflow:hidden;background:var(--coal);border:1px solid var(--line);display:grid;grid-template-columns:1.05fr .95fr;transform-origin:50% 0}
+.card .tx{padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between}
+.card .n{font-family:var(--serif);font-size:20px;color:var(--gold)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,76px);line-height:.95;margin:14px 0}
+.card p{color:var(--muted);max-width:40ch}
+.card ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.card li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--txt)}
+.card .im{overflow:hidden}.card .im img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+@media (max-width:820px){.card{grid-template-columns:1fr;grid-template-rows:42% 58%;height:min(82svh,700px)}.card .im{order:-1}}
+/* proceso horizontal en línea dorada */
+.proc{padding-block:clamp(90px,12vw,170px);border-top:1px solid var(--line)}
+.proc h2{font-size:clamp(44px,6vw,96px);line-height:.95;margin-bottom:60px}
+.line{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.line::before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:var(--line)}
+.line .fill{position:absolute;left:0;top:10px;height:1px;background:var(--gold);width:100%;transform-origin:0 0;transform:scaleX(0)}
+.line li{position:relative;padding-top:42px}
+.line li::before{content:"";position:absolute;top:4px;left:0;width:13px;height:13px;border-radius:50%;background:var(--night);border:1px solid var(--gold)}
+.line b{font-family:var(--serif);font-weight:400;font-size:28px;display:block;margin-bottom:8px}
+.line p{color:var(--muted);font-size:15px}
+@media (max-width:820px){.line{grid-template-columns:1fr 1fr;row-gap:44px}.line::before,.line .fill{display:none}}
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gut);padding-bottom:clamp(90px,12vw,170px)}
+.team figure{aspect-ratio:4/5;overflow:hidden;border-radius:18px;margin-bottom:18px}
+.team img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .8s}
+.team article:hover img{filter:grayscale(0)}
+.team h3{font-family:var(--serif);font-weight:400;font-size:34px}
+.team p{color:var(--muted);font-size:15px}
+@media (max-width:620px){.team{grid-template-columns:1fr}}
+/* testimonio */
+.quote{text-align:center;padding-block:clamp(90px,12vw,170px);border-block:1px solid var(--line)}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(32px,4.6vw,72px);line-height:1.08;max-width:22ch;margin:22px auto}
+.quote cite{font-style:normal;color:var(--muted);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--gut);padding-block:clamp(90px,12vw,170px)}
+.faq h2{font-size:clamp(44px,6vw,96px);line-height:.95}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:var(--serif);font-size:clamp(22px,2.2vw,30px)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px}
+@media (max-width:820px){.faq{grid-template-columns:1fr}}
+.cta{text-align:center;padding-block:clamp(110px,16vw,240px);background:radial-gradient(60% 60% at 50% 60%,rgba(200,169,106,.16),transparent 70%)}
+.cta h2{font-size:clamp(56px,11vw,200px);line-height:.86;margin:20px 0 44px}
+.cta small{display:block;margin-top:30px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding-block:28px 90px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="logo" href="#">LUMEN<span>.</span></a><nav><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a><a href="#turnos">Turnos</a></nav></header>
+<main>
+  <section class="hero" id="hero">
+    <img class="bw" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2000&q=80" alt="" fetchpriority="high">
+    <img class="col" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2000&q=80" alt="Retrato de paciente">
+    <div class="ring" id="ring">LUZ</div>
+    <div class="copy wrap">
+      <p class="label" data-reveal="fade">Clínica dental · Palermo</p>
+      <h1 class="serif" data-split data-split-now style="margin-top:16px">Tu sonrisa, <span class="gold">bajo otra luz</span>.</h1>
+      <div class="sub" data-reveal="up"><a class="btn" data-wa href="#">Reservar evaluación</a><p>Implantes, alineadores y estética dental con planificación digital y presupuesto cerrado.</p></div>
+    </div>
+  </section>
+
+  <section class="intro wrap">
+    <div><p class="label">La clínica</p><h2 class="serif" data-split style="margin-top:16px">Precisión técnica, trato de <i class="gold">autor</i>.</h2></div>
+    <div data-reveal="up"><p>En Lumen combinamos escaneo intraoral, planificación 3D y un equipo dedicado a pocos pacientes por día. Cada tratamiento se diseña para tu rostro, tu mordida y tus tiempos.</p>
+      <div class="stats"><div><strong data-count="12">12</strong><span>años</span></div><div><strong data-count="1800">1800</strong><span>pacientes</span></div><div><strong data-count="4.9">4.9</strong><span>en Google</span></div></div></div>
+  </section>
+
+  <section class="stack wrap" id="tratamientos">
+    <div class="stack-head"><h2 class="serif" data-split>Tratamientos</h2><p class="label">04 · especialidades</p></div>
+    <article class="card" style="--i:0"><div class="tx"><span class="n">01 / 04</span><div><h3>Implantes dentales</h3><p>Reemplazamos piezas perdidas con implantes planificados por computadora para una colocación precisa y una recuperación más simple.</p><ul><li>Cirugía guiada</li><li>Carga inmediata*</li><li>Tomografía 3D</li></ul></div></div><div class="im"><img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=1200&q=75" alt="Modelo de implante" loading="lazy"></div></article>
+    <article class="card" style="--i:1"><div class="tx"><span class="n">02 / 04</span><div><h3>Alineadores invisibles</h3><p>Ortodoncia transparente y removible. Ves la simulación de tu sonrisa final antes de empezar.</p><ul><li>Simulación digital</li><li>Controles cada 6–8 semanas</li></ul></div></div><div class="im"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1200&q=75" alt="Alineador transparente" loading="lazy"></div></article>
+    <article class="card" style="--i:2"><div class="tx"><span class="n">03 / 04</span><div><h3>Estética dental</h3><p>Carillas, blanqueamiento y contorneado, diseñados en armonía con tus rasgos.</p><ul><li>Diseño de sonrisa</li><li>Carillas de porcelana</li><li>Blanqueamiento</li></ul></div></div><div class="im"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=75" alt="Sonrisa" loading="lazy"></div></article>
+    <article class="card" style="--i:3"><div class="tx"><span class="n">04 / 04</span><div><h3>Rehabilitación oral</h3><p>Planes integrales para recuperar masticación y estética, organizados en etapas claras.</p><ul><li>Prótesis sobre implantes</li><li>Plan por etapas</li></ul></div></div><div class="im"><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=1200&q=75" alt="Planificación" loading="lazy"></div></article>
+  </section>
+
+  <section class="proc wrap" id="proceso">
+    <p class="label">Proceso</p><h2 class="serif" data-split style="margin-top:14px">De la consulta a tu sonrisa.</h2>
+    <ol class="line" role="list"><span class="fill" id="fill"></span>
+      <li><b>Evaluación</b><p>Fotos, escaneo intraoral y diagnóstico en una sola visita.</p></li>
+      <li><b>Diseño</b><p>Simulación 3D del resultado estimado y plan de etapas.</p></li>
+      <li><b>Presupuesto</b><p>Costo total por escrito y opciones de financiación.</p></li>
+      <li><b>Tratamiento</b><p>Sesiones programadas y controles incluidos.</p></li>
+    </ol>
+  </section>
+
+  <section class="team wrap" id="equipo">
+    <article data-reveal="up"><figure><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1000&q=75" alt="Dra. Clara Benítez" loading="lazy"></figure><h3>Dra. Clara Benítez</h3><p>Directora · Implantología · M.N. 00000</p></article>
+    <article data-reveal="up"><figure><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1000&q=75" alt="Dr. Julián Ferro" loading="lazy"></figure><h3>Dr. Julián Ferro</h3><p>Ortodoncia y alineadores · M.N. 00000</p></article>
+  </section>
+
+  <section class="quote wrap"><p class="label">Pacientes</p><blockquote data-split>“Por primera vez entendí mi tratamiento antes de empezarlo.”</blockquote><cite>Andrea P. · Alineadores</cite></section>
+
+  <section class="faq wrap">
+    <h2 class="serif" data-split>Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Duele colocarse un implante?</summary><p>Se realiza con anestesia local. Te damos indicaciones claras para los días posteriores.</p></details>
+      <details><summary>¿Qué es la carga inmediata?</summary><p>*Colocar una corona provisoria el mismo día del implante. Solo es posible cuando el hueso y el caso lo permiten; lo evaluamos con tomografía.</p></details>
+      <details><summary>¿Trabajan con obras sociales?</summary><p>Atendemos de forma particular y te damos la documentación para pedir reintegro.</p></details>
+      <details><summary>¿Se puede financiar?</summary><p>Sí, cuotas con tarjeta y planes por etapas.</p></details>
+    </div>
+  </section>
+
+  <section class="cta wrap" id="turnos"><p class="label">Turnos</p><h2 class="serif" data-split>Encendé tu <span class="gold">sonrisa</span>.</h2><a class="btn" data-wa href="#">Escribinos por WhatsApp</a><small>Gorriti 0000, Palermo · Lun a vie 9–20 h · Sáb 9–13 h</small></section>
+</main>
+<footer class="wrap"><span>Directora médica: Dra. Clara Benítez · M.N. 00000</span><span>Resultados variables según cada paciente. Imágenes ilustrativas. Sitio de demostración.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../_kit/kit.js"></script>
+<script>
+Kit.init({ n: 3 });
+// Linterna: sigue al mouse; en celular recorre la cara sola
+const hero = document.getElementById("hero"), ring = document.getElementById("ring");
+const s = { x: innerWidth * .66, y: innerHeight * .38, tx: innerWidth * .66, ty: innerHeight * .38 };
+hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(); s.tx = e.clientX - r.left; s.ty = e.clientY - r.top; });
+let t0 = performance.now();
+(function loop(t) {
+  if (Kit.isTouch) { const k = (t - t0) / 1000; s.tx = innerWidth * (.5 + .22 * Math.sin(k * .6)); s.ty = innerHeight * (.36 + .1 * Math.sin(k * .9)); }
+  s.x += (s.tx - s.x) * .1; s.y += (s.ty - s.y) * .1;
+  hero.style.setProperty("--x", s.x + "px"); hero.style.setProperty("--y", s.y + "px");
+  ring.style.left = s.x + "px"; ring.style.top = s.y + "px";
+  requestAnimationFrame(loop);
+})(t0);
+if (!Kit.reduce) {
+  gsap.fromTo(hero, { "--r": "120px" }, { "--r": "260px", duration: 2.2, ease: "expo.out" });
+  // Tarjetas: las de abajo se achican al taparlas
+  const cards = gsap.utils.toArray(".card");
+  cards.forEach((c, i) => { if (i < cards.length - 1) gsap.to(c, { scale: .92 + i * .02, filter: "brightness(.55)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 30%", scrub: true } }); });
+  gsap.to("#fill", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".line", start: "top 80%", end: "bottom 50%", scrub: true } });
+  gsap.utils.toArray(".line li").forEach((li, i) => gsap.from(li, { opacity: 0, y: 30, duration: .9, delay: i * .12, scrollTrigger: { trigger: ".line", start: "top 80%" } }));
+}
+</script>
+</body>
+</html>
