@@ -24,3 +24,8 @@ Notas del cliente sobre las 10 webs. Son la base para la skill de webs dentales.
 6. **Colores de salud**: claros, navy, verde agua, dorado suave. Evitar rojo agresivo con negro.
 7. **Sí a lo técnico, pero cálido**: el estilo no puede sentirse de software, tiene que sentirse de clínica.
 8. **Probar en celular siempre**: sticky, filtros y oscurecidos se rompen fácil.
+
+# Ronda 2 (30/11/2026)
+- 02 Maison con Fraunces: "quedó bien".
+- 03 Lumen con servicios en haces de luz: 6/10. Mejoró, pero no alcanza.
+- 09 Norte: la transición SONRISA → foto se veía rota en celular (letras con la foto desalineada). Ahora la foto queda quieta detrás y una capa con la palabra calada se agranda hasta abrirse.
